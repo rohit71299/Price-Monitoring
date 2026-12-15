@@ -1,0 +1,1050 @@
+{
+  "content": [
+    {
+      "appointmentId": "11284914151",
+      "maskedRegNum": "HR98*4440",
+      "locationCode": "IN_CAR_CC_6_FC_4",
+      "locationId": 2880,
+      "cityCode": "CC_6",
+      "cityId": 6,
+      "listingPrice": 640796,
+      "cumulativeListingPrice": 640796,
+      "originalPrice": 650796,
+      "onRoadPrice": 0,
+      "geoCoordinates": {
+        "lat": 28.38976446,
+        "lon": 77.29683627,
+        "valid": true
+      },
+      "discount": 0,
+      "status": "AVAILABLE",
+      "listing": "LISTED",
+      "subStatus": "AVAILABLE",
+      "carName": "KIA SONET",
+      "make": "KIA",
+      "model": "SONET",
+      "variant": "HTK 1.2",
+      "year": 2022,
+      "transmissionType": {
+        "value": "Manual",
+        "display": "Manual"
+      },
+      "bodyType": "SUV",
+      "fuelType": "Petrol",
+      "ownership": 1,
+      "registrationDate": "1667260800000",
+      "cityRto": "HR98",
+      "color": "Grey",
+      "odometer": {
+        "value": 35525,
+        "display": "35,525 km"
+      },
+      "listingImage": {
+        "key": "Exterior + Diagonal + FRONT + RHS",
+        "checkpoint": "Right Front Diagonal",
+        "category": "Exterior",
+        "label": "Right Front Diagonal",
+        "uri": "https://media.cars24.com/hello-ar/dev/transformed/uploads/c8878e81-b52c-44d3-9629-9b86c1c4672d/6b06ca40a2f6917b28ef5ce6/0e4df170-4925-4529-82cb-208e72e9e98a/slot/Right_Front_Diagonal_Image.jpeg",
+        "altText": "2022 KIA SONET - SUV - Petrol - Manual - ₹6.41 lakh",
+        "mediaType": "IMAGE"
+      },
+      "galleryCount": 45,
+      "firstListingTime": "2026-11-30T13:19:38Z",
+      "emiDetails": {
+        "cashDownPayment": 0,
+        "emiStartingValue": 11312,
+        "emiEndingValue": 11312,
+        "tenure": 84,
+        "displayText": "EMI ₹11,312/m*"
+      },
+      "score": 5000001.99969995,
+      "modelGroup": "SONET",
+      "oemServiceHistoryAvailable": false,
+      "uspBadges": [
+        "NEW_TYRES"
+      ],
+      "fitnessAge": 15,
+      "testDriveLabel": "Today",
+      "features": [
+        "RearAc",
+        "LeatherSeats",
+        "Bluetooth",
+        "ParkingAssist",
+        "Tpms"
+      ],
+      "seats": 5,
+      "cdpBaseUrl": "https://www.cars24.com/",
+      "cdpRelativeUrl": "buy-used-kia-sonet-2022-cars-faridabad-11284914151/",
+      "businessVertical": "GS",
+      "carSegment": "STANDARD",
+      "address": {
+        "locality": "Piyush Mahendra Mall, opp. Dussehra Ground, NIT - 3"
+      },
+      "meta": {
+        "assurance": "zero_worry_max",
+        "cumulativeOriginalPrice": 650796,
+        "sellerSubType": "CARS24_OWNED",
+        "carCategory": "PRIME",
+        "subStatus": "AVAILABLE"
+      },
+      "sellerSubType": "CARS24_OWNED",
+      "listingPriceV2": {
+        "value": 640796,
+        "display": "₹6.41 lakh"
+      }
+    },
+    {
+      "appointmentId": "16355972123",
+      "maskedRegNum": "HR06**5460",
+      "locationCode": "LC_101",
+      "locationId": 101,
+      "cityCode": "CC_2",
+      "cityId": 2,
+      "listingPrice": 510889,
+      "cumulativeListingPrice": 510889,
+      "originalPrice": 542216,
+      "onRoadPrice": 0,
+      "geoCoordinates": {
+        "lat": 28.72401184,
+        "lon": 77.11154607,
+        "valid": true
+      },
+      "discount": 0.0,
+      "status": "AVAILABLE",
+      "listing": "LISTED",
+      "subStatus": "AVAILABLE",
+      "carName": "Tata NEXON",
+      "make": "Tata",
+      "model": "NEXON",
+      "variant": "XZ PLUS PETROL",
+      "year": 2020,
+      "transmissionType": {
+        "value": "Manual",
+        "display": "Manual"
+      },
+      "bodyType": "SUV",
+      "fuelType": "Petrol",
+      "ownership": 1,
+      "registrationDate": "1593561600000",
+      "cityRto": "HR06",
+      "color": "Green",
+      "odometer": {
+        "value": 46138,
+        "display": "46,138 km"
+      },
+      "listingImage": {
+        "key": "Exterior + Diagonal + FRONT + RHS",
+        "checkpoint": "Right Front Diagonal",
+        "category": "Exterior",
+        "label": "Right Front Diagonal",
+        "uri": "https://media.cars24.com/hello-ar/dev/transformed/uploads/8c86613c-d4eb-452b-8a5e-eddfe0d8b8c3/6acf2611b34c438bb3bca8b9/6a127ff6-8006-4763-9307-402172158563/slot/Right_Front_Diagonal_Image.jpeg",
+        "bgRemovedUri": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/9a50041c-c79e-11f1-af2c-02ede2007fbe/c24f0f0c-6f31-4661-a15c-837967b827e2/6acf2611b34c438bb3bca8b9/6a127ff6-8006-4763-9307-402172158563/slot/Right_Front_Diagonal_Image.png",
+        "altText": "2020 Tata NEXON - SUV - Petrol - Manual - ₹5.11 lakh",
+        "mediaType": "IMAGE"
+      },
+      "detailImage": {
+        "key": "Exterior + Diagonal + FRONT + RHS",
+        "checkpoint": "Right Front Diagonal",
+        "category": "Exterior",
+        "label": "Right Front Diagonal",
+        "uri": "https://media.cars24.com/hello-ar/dev/transformed/uploads/8c86613c-d4eb-452b-8a5e-eddfe0d8b8c3/6acf2611b34c438bb3bca8b9/6a127ff6-8006-4763-9307-402172158563/slot/Right_Front_Diagonal_Image.jpeg",
+        "bgRemovedUri": "https://media.cars24.com/hello-ar/dev/transformed/uploads/no_bg/9a50041c-c79e-11f1-af2c-02ede2007fbe/c24f0f0c-6f31-4661-a15c-837967b827e2/6acf2611b34c438bb3bca8b9/6a127ff6-8006-4763-9307-402172158563/slot/Right_Front_Diagonal_Image.png",
+        "mediaType": "IMAGE"
+      },
+      "galleryCount": 46,
+      "firstListingTime": "2026-10-14T11:38:18Z",
+      "emiDetails": {
+        "cashDownPayment": 0,
+        "emiStartingValue": 9019,
+        "emiEndingValue": 9019,
+        "roiMinDiscounted": 12.0,
+        "roiMaxDiscounted": 12.0,
+        "roiMinOriginal": 12.0,
+        "roiMaxOriginal": 12.0,
+        "emiOriginalStartingValue": 9019,
+        "emiOriginalEndingValue": 9019,
+        "tenure": 84,
+        "displayText": "EMI ₹9,019/m*",
+        "notAvailableText": "Not available on EMI"
+      },
+      "score": 5001000.055555556,
+      "modelGroup": "NEXON",
+      "oemServiceHistoryAvailable": false,
+      "uspBadges": [
+        "ORIGINAL_PAINT"
+      ],
+      "fitnessAge": 15,
+      "testDriveLabel": "Today",
+      "additionalInfo": {
+        "experimentFlags": {
+          "skipHomeTestDrive": true
+        },
+        "aiHighlightsAvailable": false,
+        "showOtherCharges": false
+      },
+      "features": [
+        "InfotainmentSystem",
+        "RearAc",
+        "AlloyWheels",
+        "Bluetooth",
+        "AppleCarplayAndroidAuto",
+        "ParkingAssist",
+        "PushButtonStart"
+      ],
+      "seats": 5,
+      "cdpBaseUrl": "https://www.cars24.com/",
+      "cdpRelativeUrl": "buy-used-tata-nexon-2020-cars-new-delhi-16355972123/",
+      "businessVertical": "GS",
+      "carSegment": "STANDARD",
+      "address": {
+        "locality": "Metro Walk, Rohini, New Delhi",
+        "icon": "india/car-catalog/icons_13122024/location.png"
+      },
+      "businessTag": {
+        "label": "Cars24 Assured",
+        "display": "Cars24 Assured",
+        "icon": "india/car-catalog/icons_13122024/cars24-assured.png",
+        "color": "#4E34FF",
+        "darkBgColor": "#FFFFFF"
+      },
+      "meta": {
+        "assurance": "zero_worry_max",
+        "cumulativeOriginalPrice": 542216,
+        "sellerSubType": "CARS24_OWNED",
+        "carCategoryGroup": "gs#prime",
+        "carCategory": "PRIME",
+        "adjustedCarCategoryGroup": "gs#prime",
+        "cumulativeListingPrice": 510889,
+        "subStatus": "AVAILABLE"
+      },
+      "sellerSubType": "CARS24_OWNED",
+      "platformImage": {
+        "url": "https://static-cdn.cars24.com/qa/cms/2026/01/07/f7ed59f8-67dd-41a4-8435-3d9b688213b3Cars24bg.png",
+        "alt": "Cars24 owned stock"
+      },
+      "businessTagV2": {
+        "key": "GS",
+        "text": "Cars24 Owned Stock",
+        "media": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2026/02/18/874ad34c-cc0a-4129-917d-8824151794efOwnership_tag_large%20%2811%29.png",
+          "alt": "Cars24 owned stock",
+          "aspectRatio": "6.333"
+        },
+        "desktopMedia": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2025/12/26/c875199d-a85f-4350-b5a8-81cffe722da4Frame%202147233492.png",
+          "alt": "Cars24 owned stock"
+        },
+        "cdpImage": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2025/12/26/c3e1a4b8-a125-4b18-a2d0-58d9704e2f6dPartner%20Dealer.png",
+          "alt": "Cars24 owned stock",
+          "aspectRatio": "6.7461"
+        },
+        "highlightImage": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2026/02/18/987dead3-797a-4df4-b1fa-d49024b3b1c7VAS%20from%20left%20%285%29.png",
+          "alt": "Cars24 owned stock",
+          "aspectRatio": "6.65"
+        }
+      },
+      "usp": {
+        "title": "No Repaint",
+        "color": "#368C61",
+        "bgColor": [
+          "#FFFFFF",
+          "#DCFCE7"
+        ],
+        "icon": {
+          "name": "color-roll-paint-roller-outline",
+          "color": "#368C61"
+        }
+      },
+      "listingPriceV2": {
+        "value": 510889,
+        "display": "₹5.11 lakh"
+      },
+      "carInfoBadges": [
+        {
+          "text": "46,138 km",
+          "stroke": false,
+          "variant": "neutral"
+        },
+        {
+          "text": "Petrol",
+          "stroke": false,
+          "variant": "neutral"
+        },
+        {
+          "text": "Manual",
+          "stroke": false,
+          "variant": "neutral"
+        },
+        {
+          "text": "HR06",
+          "stroke": false,
+          "variant": "neutral"
+        }
+      ],
+      "assurance": {
+        "key": "ZERO_WORRY_MAX",
+        "title": "Zero Worry Max",
+        "bgColor": [
+          "#F7EEFF",
+          "#FDFCFF",
+          "#FFFFFF"
+        ],
+        "media": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2025/12/10/3b295198-e9be-4054-8772-5ae696535f97zero_worry_max.png",
+          "alt": ""
+        },
+        "separatorIcon": {
+          "name": "chevron-right-outline",
+          "color": "#3C018C",
+          "url": "https://static-cdn.cars24.com/qa/cms/2025/12/22/70e1024c-9e02-4fbc-ae83-a662a688397bchevron-right.png"
+        },
+        "items": [
+          {
+            "text": "Zero Worry Max",
+            "color": "#3C018C",
+            "bold": true
+          }
+        ],
+        "subItems": [
+          {
+            "title": "Lifetime warranty",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "30 days return",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "300+ quality checks",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "Best price",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "Core structure intact",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "No odometer tampering",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "No water damages",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "Inspection report available",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "RC transfer support",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          }
+        ]
+      },
+      "assuranceV2": {
+        "key": "ZERO_WORRY_MAX",
+        "dashedLine": true,
+        "separatorIcon": {
+          "name": "chevron-right-outline",
+          "color": "#3C018C",
+          "url": "https://static-cdn.cars24.com/qa/cms/2025/12/22/70e1024c-9e02-4fbc-ae83-a662a688397bchevron-right.png"
+        },
+        "items": [
+          {
+            "text": "Zero Worry Max",
+            "color": "#3C018C",
+            "bold": true
+          }
+        ],
+        "subItems": [
+          {
+            "title": "New Delhi",
+            "color": "#62748E",
+            "icon": {
+              "name": "map-outline",
+              "color": "#62748E",
+              "url": "https://cdn.cars24.com/prod/cms/2026/01/07/5d92ad17-3337-43db-9e77-426a075cb387locationincard%40.png"
+            }
+          }
+        ],
+        "pills": [
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/61dfc045-1d48-4ab4-a781-5c23ba305bffLTW.png"
+            },
+            "content": {
+              "text": "Lifetime warranty",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/c4dd1b34-34c3-489a-b571-767e34699c25TDR.png"
+            },
+            "content": {
+              "text": "30 days return",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/b65b78c1-1cc3-44ac-80f9-9753b3aaa663FIC.png"
+            },
+            "content": {
+              "text": "300+ quality checks",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/a6560a35-335c-41ae-b7d3-a7fff2ce54e4BFG.png"
+            },
+            "content": {
+              "text": "Best price",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/6bf62aec-53a1-4aac-b570-76c8b2a050d7CQC.png"
+            },
+            "content": {
+              "text": "Core structure intact",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/02/03/ce104c9f-8392-4d45-bdf5-b7240ac95762gauge%2C%20tachometer%2C%20performance%2C%20speed%2C%20scale%20%282%29.png"
+            },
+            "content": {
+              "text": "No odometer tampering",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/02/03/dddf12f3-d442-4c17-af6b-0627f4460135Frame%202147234125%20%281%29.png"
+            },
+            "content": {
+              "text": "No water damages",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/a4546e7f-a4f8-4978-91b1-589352431690SH.png"
+            },
+            "content": {
+              "text": "Inspection report available",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#F0E6FF"
+            ],
+            "borderColor": [
+              "#D2B1FF",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/8aa14e62-d831-4c59-9ae2-b93152aafe24RC.png"
+            },
+            "content": {
+              "text": "RC transfer support",
+              "color": "#0A172F",
+              "bold": true
+            }
+          }
+        ]
+      },
+      "additionalPriceData": {
+        "newCarExShowroom": null
+      },
+      "cta": [
+        {
+          "text": "Free Test Drive",
+          "redirection": {
+            "action": "DEEP_LINK",
+            "data": {
+              "url": "buy-used-tata-nexon-2020-cars-new-delhi-16355972123/checkout",
+              "appRedirection": "cars24://?path=checkout-flow&appointmentId=16355972123&&businessUnit=GS"
+            },
+            "ga": {
+              "eventAction": "cta_click",
+              "eventCategory": "car_card"
+            }
+          },
+          "key": "FREE_TEST_DRIVE",
+          "disabled": false
+        },
+        {
+          "text": "View Details",
+          "redirection": {
+            "action": "DEEP_LINK",
+            "data": {
+              "url": "buy-used-tata-nexon-2020-cars-new-delhi-16355972123/",
+              "appRedirection": "cars24://?path=car-detail&carId=16355972123"
+            },
+            "ga": {
+              "eventAction": "cta_click",
+              "eventCategory": "car_card"
+            }
+          },
+          "key": "VIEW_DETAILS",
+          "disabled": false
+        }
+      ],
+      "videoListingJourney": false
+    },
+    {
+      "appointmentId": "11209914114",
+      "maskedRegNum": "DL5C*****",
+      "locationId": 0,
+      "cityCode": "CC_2",
+      "cityId": 2,
+      "listingPrice": 430000,
+      "cumulativeListingPrice": 430000,
+      "originalPrice": 420000,
+      "onRoadPrice": 0,
+      "discount": 0.0,
+      "status": "AVAILABLE",
+      "listing": "LISTED",
+      "carName": "Tata NEXON",
+      "make": "Tata",
+      "model": "NEXON",
+      "variant": "XZ PLUS DIESEL",
+      "year": 2018,
+      "transmissionType": {
+        "value": "Manual",
+        "display": "Manual"
+      },
+      "bodyType": "SUV",
+      "fuelType": "Diesel",
+      "ownership": 1,
+      "registrationDate": "1543622400000",
+      "cityRto": "DL5C",
+      "color": "Red",
+      "odometer": {
+        "value": 40000,
+        "display": "40,000 km"
+      },
+      "listingImage": {
+        "key": "Exterior + Diagonal + FRONT + RHS",
+        "checkpoint": "Front Right Side - Transparent",
+        "category": "main image",
+        "label": "main image",
+        "uri": "https://marketplace-cdn.cars24.com/visio/prod/11209914114/mainimage/FrontRightSide-Transparent/shadowBackground/1797072147233W98BPM.png",
+        "bgRemovedUri": "https://marketplace-cdn.cars24.com/visio/prod/11209914114/mainimage/FrontRightSide-Transparent/shadowBackground/1797072147233W98BPM.png",
+        "altText": "2018 Tata NEXON - SUV - Diesel - Manual - ₹4.30 lakh",
+        "mediaType": "IMAGE"
+      },
+      "detailImage": {
+        "key": "Front Right Side",
+        "checkpoint": "Front Right Side",
+        "category": "exterior",
+        "label": "exterior",
+        "uri": "https://marketplace-cdn.cars24.com/visio/prod/11209914114/mainimage/FrontRightSide-Transparent/virtualBackground/1797072147233W98BPM.png",
+        "bgRemovedUri": "https://marketplace-cdn.cars24.comindia/listingpage/UPCOMING_CAR.png",
+        "mediaType": "IMAGE"
+      },
+      "galleryCount": 21,
+      "firstListingTime": "2026-12-12T10:42:27.323Z",
+      "emiDetails": {
+        "cashDownPayment": 0,
+        "emiStartingValue": 20242,
+        "emiEndingValue": 20242,
+        "roiMinDiscounted": 12.0,
+        "roiMaxDiscounted": 12.0,
+        "roiMinOriginal": 12.0,
+        "roiMaxOriginal": 12.0,
+        "emiOriginalStartingValue": 20242,
+        "emiOriginalEndingValue": 20242,
+        "tenure": 24,
+        "displayText": "EMI ₹20,242/m*",
+        "notAvailableText": "Not available on EMI"
+      },
+      "score": 3000000.0,
+      "modelGroup": "NEXON",
+      "oemServiceHistoryAvailable": false,
+      "uspBadges": [
+        "NEW_TYRES"
+      ],
+      "fitnessAge": 10,
+      "testDriveLabel": "Today",
+      "additionalInfo": {
+        "experimentFlags": {
+          "skipHomeTestDrive": true
+        },
+        "aiHighlightsAvailable": false,
+        "showOtherCharges": false
+      },
+      "features": [
+        "InfotainmentSystem",
+        "RearAc",
+        "AlloyWheels",
+        "Bluetooth",
+        "AppleCarplayAndroidAuto",
+        "ParkingAssist",
+        "PushButtonStart"
+      ],
+      "seats": 5,
+      "cdpBaseUrl": "https://www.cars24.com/",
+      "cdpRelativeUrl": "buy-used-tata-nexon-2018-cars-new-delhi-11209914114/",
+      "businessVertical": "C2C",
+      "carSegment": "STANDARD",
+      "address": {
+        "locality": "Shahdara Delhi",
+        "icon": "india/car-catalog/icons_13122024/location.png"
+      },
+      "businessTag": {
+        "label": "Private Seller",
+        "display": "Private Seller",
+        "icon": "india/car-catalog/icons_13122024/private-owner.png",
+        "color": "#E84801",
+        "darkBgColor": "#FFFFFF"
+      },
+      "meta": {
+        "assurance": "zero_worry",
+        "cumulativeOriginalPrice": 420000,
+        "address": "Shahdara Delhi",
+        "carCategoryGroup": "c2c",
+        "sellerSubType": "c2c",
+        "adjustedCarCategoryGroup": "c2c",
+        "cumulativeListingPrice": 430000
+      },
+      "sellerSubType": "c2c",
+      "discountDataV2": {
+        "discount": 0.0,
+        "discountText": null,
+        "items": [
+          {
+            "text": "Price negotiable",
+            "color": "#368C61",
+            "bold": true
+          }
+        ]
+      },
+      "platformImage": {
+        "url": "https://static-cdn.cars24.com/qa/cms/2026/01/07/553bdf50-f8dd-4ba4-9c3c-416a03cc97b8Sellerbg.png",
+        "alt": "Verified direct owner"
+      },
+      "businessTagV2": {
+        "key": "C2C",
+        "text": "Verified Direct Seller",
+        "media": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2025/12/15/2dcb6326-1ce7-4c88-b051-273467cbcfc3Ownership_tag_large%20%285%29.png",
+          "alt": "Verified direct Seller",
+          "aspectRatio": "6.047"
+        },
+        "desktopMedia": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2025/12/26/d19fae5c-5cfd-4521-aeb7-4112fdcd6006Frame%202147233527.png",
+          "alt": "Verified direct Seller"
+        },
+        "cdpImage": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2026/04/24/855fa020-0f1d-452a-80cb-faeb9ec9ba84c2c-cdp-tag.png",
+          "alt": "Verified direct Seller",
+          "aspectRatio": "6.1904"
+        },
+        "highlightImage": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2026/04/24/7dbef90b-6f06-4653-8eb9-9f33ffc2b3b3c2c-cdp-gallery.png",
+          "alt": "Verified direct Seller",
+          "aspectRatio": "6.3657"
+        }
+      },
+      "usp": {
+        "title": "New Tyre",
+        "color": "#368C61",
+        "bgColor": [
+          "#FFFFFF",
+          "#DCFCE7"
+        ],
+        "icon": {
+          "name": "tyre-new-outline",
+          "color": "#368C61"
+        }
+      },
+      "listingPriceV2": {
+        "value": 430000,
+        "display": "₹4.30 lakh"
+      },
+      "carInfoBadges": [
+        {
+          "text": "40,000 km",
+          "stroke": false,
+          "variant": "neutral"
+        },
+        {
+          "text": "Diesel",
+          "stroke": false,
+          "variant": "neutral"
+        },
+        {
+          "text": "Manual",
+          "stroke": false,
+          "variant": "neutral"
+        },
+        {
+          "text": "DL5C",
+          "stroke": false,
+          "variant": "neutral"
+        }
+      ],
+      "assurance": {
+        "key": "ZERO_WORRY",
+        "title": "Zero Worry",
+        "bgColor": [
+          "#F3F8FF",
+          "#F7FBFF",
+          "#FFFFFF"
+        ],
+        "media": {
+          "url": "https://static-cdn.cars24.com/prod/cms/2025/12/10/6ed63a3b-f8de-462f-88a0-cf9f03342db9zero_worry.png",
+          "alt": ""
+        },
+        "separatorIcon": {
+          "name": "chevron-right-outline",
+          "color": "#2B63B2"
+        },
+        "items": [
+          {
+            "text": "Zero Worry",
+            "color": "#2B63B2",
+            "bold": true
+          }
+        ],
+        "subItems": [
+          {
+            "title": "300+ quality checks",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "Inspection report available",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          },
+          {
+            "title": "RC transfer support",
+            "color": "#62748E",
+            "icon": {
+              "name": "circle-check-line",
+              "color": "#62748E",
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/05/46fa53a6-02fd-46bf-9b1b-df777ddc1e9fcircle-check%2C%20check%20radio%2C%20circle%2C%20checkbox%2C%20check%2C%20checkmark%2C%20confirm.png"
+            }
+          }
+        ]
+      },
+      "assuranceV2": {
+        "key": "ZERO_WORRY",
+        "dashedLine": true,
+        "separatorIcon": {
+          "name": "chevron-right-outline",
+          "color": "#2B63B2"
+        },
+        "items": [
+          {
+            "text": "Zero Worry",
+            "color": "#2B63B2",
+            "bold": true
+          }
+        ],
+        "subItems": [
+          {
+            "title": "New Delhi",
+            "color": "#62748E",
+            "icon": {
+              "name": "map-outline",
+              "color": "#62748E",
+              "url": "https://cdn.cars24.com/prod/cms/2026/01/07/5d92ad17-3337-43db-9e77-426a075cb387locationincard%40.png"
+            }
+          }
+        ],
+        "pills": [
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#ECF3FF"
+            ],
+            "borderColor": [
+              "#7CB1FC",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/b65b78c1-1cc3-44ac-80f9-9753b3aaa663FIC.png"
+            },
+            "content": {
+              "text": "300+ quality checks",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#ECF3FF"
+            ],
+            "borderColor": [
+              "#7CB1FC",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/a4546e7f-a4f8-4978-91b1-589352431690SH.png"
+            },
+            "content": {
+              "text": "Inspection report available",
+              "color": "#0A172F",
+              "bold": true
+            }
+          },
+          {
+            "bgColor": [
+              "#FFFFFF",
+              "#ECF3FF"
+            ],
+            "borderColor": [
+              "#7CB1FC",
+              "#E2E8F0"
+            ],
+            "icon": {
+              "url": "https://static-cdn.cars24.com/prod/cms/2026/01/27/8aa14e62-d831-4c59-9ae2-b93152aafe24RC.png"
+            },
+            "content": {
+              "text": "RC transfer support",
+              "color": "#0A172F",
+              "bold": true
+            }
+          }
+        ]
+      },
+      "additionalPriceData": {
+        "newCarExShowroom": null
+      },
+      "cta": [
+        {
+          "text": "Contact Seller",
+          "redirection": {
+            "action": "DEEP_LINK",
+            "data": {
+              "url": "/make-offer-handler/?appId=11209914114",
+              "appRedirection": "cars24://?path=checkout-flow&appointmentId=11209914114&&businessUnit=C2C"
+            },
+            "ga": {
+              "eventAction": "cta_click",
+              "eventCategory": "car_card"
+            }
+          },
+          "key": "MAKE_OFFER",
+          "disabled": false
+        },
+        {
+          "text": "View Details",
+          "redirection": {
+            "action": "DEEP_LINK",
+            "data": {
+              "url": "buy-used-tata-nexon-2018-cars-new-delhi-11209914114/",
+              "appRedirection": "cars24://?path=car-detail&carId=11209914114"
+            },
+            "ga": {
+              "eventAction": "cta_click",
+              "eventCategory": "car_card"
+            }
+          },
+          "key": "VIEW_DETAILS",
+          "disabled": false
+        }
+      ],
+      "videoListingJourney": false
+    }
+  ],
+  "page": {
+    "currentPage": 0,
+    "carListOffset": 0,
+    "size": 0,
+    "totalElements": 76,
+    "sort": "bestmatch",
+    "searchAfter": [
+      3000000.0,
+      "-Infinity",
+      "10085015134"
+    ]
+  },
+  "appliedFilter": [
+    {
+      "category": "MAKE_MODEL",
+      "filters": [
+        {
+          "key": "make",
+          "value": [
+            "tata"
+          ],
+          "child": {
+            "key": "model",
+            "value": [
+              "nexon"
+            ],
+            "operator": "IN"
+          },
+          "operator": "EQ"
+        }
+      ]
+    }
+  ],
+  "searchFilter": [
+    "make:=:tata;model:in:nexon"
+  ],
+  "cities": {
+    "2": {
+      "legacyId": 2,
+      "code": "CC_2",
+      "name": "New Delhi",
+      "stateCode": "DL",
+      "pincode": "110001",
+      "active": true
+    }
+  },
+  "hubs": {
+    "101": {
+      "legacyId": 101,
+      "name": "Cars24 Hub, Metro Walk, Rohini, New Delhi",
+      "displayName": "Cars24 Hub, Metro Walk, Rohini",
+      "locality": "Metro Walk, Rohini, New Delhi",
+      "code": "LC_101",
+      "cityCode": "CC_2",
+      "pincode": 110085,
+      "locationType": "FULFILLMENT_CENTER"
+    }
+  }
+}

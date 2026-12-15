@@ -1,0 +1,19 @@
+# Searches run by .github/workflows/scheduled.yml (python -m scrapers.run_scheduled).
+# Every query is searched in every city on every site of the category.
+# Queries are "Make Model" as you'd type them; cities are plain names.
+
+[automobile]
+limit = 40   # max listings per (site, query, city)
+cities = ["Delhi", "Mumbai", "Bengaluru", "Pune", "Hyderabad", "Chennai"]
+queries = [
+  "Maruti Swift",
+  "Maruti Baleno",
+  "Maruti Dzire",
+  "Hyundai Creta",
+  "Hyundai i20",
+  "Tata Nexon",
+  "Tata Punch",
+  "Honda City",
+  "Kia Seltos",
+  "Mahindra XUV700",
+]

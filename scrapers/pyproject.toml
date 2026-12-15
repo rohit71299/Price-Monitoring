@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "price-scrapers"
+version = "0.1.0"
+description = "Scrapers that collect product prices for Price-Monitoring."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = ["curl_cffi>=0.17", "psycopg[binary]>=3.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+# This directory *is* the `scrapers` package, so modules are imported as
+# `scrapers.core...` and run from the repo root: `python -m scrapers.automobile.cars24`.
+[tool.hatch.build.targets.wheel]
+only-include = ["__init__.py", "core", "automobile", "config", "registry.py", "pipeline.py", "run_scheduled.py", "run_request.py"]
+sources = { "" = "scrapers" }
+# Editable installs put the repo root on sys.path so `import scrapers` works.
+dev-mode-dirs = [".."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.isort]
+known-first-party = ["scrapers"]
