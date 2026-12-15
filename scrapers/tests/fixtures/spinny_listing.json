@@ -1,0 +1,318 @@
+{
+  "count": 392,
+  "total_available_cars_in_city": 342,
+  "next": "http://sp-consumer-search-rest-consumer-prod-service.consumer.svc.cluster.local/product/listing/v10/?active_banner=true&added_in_inventory=true&anonymous_id=&assured_fetched_cars=16&budget_fetched_cars=15&buy_lead_id=&category=used&city=gurgaon&custom_budget_sort=true&exclude_ids_v2=34278606%2C33263551&high_intent_required=true&is_max_certified=0&is_new_price=true&is_personalized=true&luxury_fetched_cars=29&page=4&prioritize_filter_listing=true&product_type=cars&ratio_status=available%2Cin-refurb%2Cwaitlist-open&search_aggregation=true&show_max_on_assured=true&size=20&total_count=392",
+  "previous": "http://sp-consumer-search-rest-consumer-prod-service.consumer.svc.cluster.local/product/listing/v10/?active_banner=true&added_in_inventory=true&anonymous_id=&assured_fetched_cars=10&budget_fetched_cars=9&buy_lead_id=&category=used&city=gurgaon&custom_budget_sort=true&exclude_ids_v2=34278606%2C33263551&high_intent_required=true&is_max_certified=0&is_new_price=true&is_personalized=true&luxury_fetched_cars=21&page=2&prioritize_filter_listing=true&product_type=cars&ratio_status=available%2Cin-refurb%2Cwaitlist-open&search_aggregation=true&show_max_on_assured=true&size=20&total_count=392",
+  "car_user_coupon_listing": [],
+  "car_user_coupon_data": null,
+  "high_intent": [],
+  "saved_filter": [],
+  "results": [
+    {
+      "id": 33032520,
+      "score": 3.7322933637449767,
+      "make": "Mercedes-Benz",
+      "model": "C-Class",
+      "variant": "C 200 Avantgarde Edition",
+      "without_bg_image": {
+        "file": {
+          "moburl": "//assets.spinny.com/sp-file-system/public/2026-11-16/097f6fac4d0545b784657badf1854123/raw/file.JPG",
+          "thumburl": "//assets.spinny.com/sp-file-system/public/2026-11-16/097f6fac4d0545b784657badf1854123/raw/file.JPG",
+          "taburl": "//assets.spinny.com/sp-file-system/public/2026-11-16/097f6fac4d0545b784657badf1854123/raw/file.JPG",
+          "absurl": "//assets.spinny.com/sp-file-system/public/2026-11-16/097f6fac4d0545b784657badf1854123/raw/file.JPG"
+        },
+        "file_label": "Thumbnail Without Background"
+      },
+      "mileage": 18980,
+      "round_off_mileage": "19K",
+      "round_off_mileage_new": 19000,
+      "make_year": 2018,
+      "registration_year": 2018,
+      "price": 2009344,
+      "emi": 34217,
+      "price_breakdown_v2": {
+        "show_discounted_pricing": false,
+        "listing_price": 2018272,
+        "listing_price_without_tax": 1990000,
+        "original_price": 2110344,
+        "original_price_without_tax": 2090000,
+        "base_listing_price": 1934400,
+        "discount_price": 0,
+        "discount_percent": 0,
+        "new_discount_amount": 0,
+        "new_discount_percent": 0,
+        "tax_data": {
+          "percentage": "+ TCS",
+          "numeric": "+ ₹19,344 taxes",
+          "percentage_value": 1,
+          "numeric_value": 19344
+        },
+        "original_base_listing_price": 2034400,
+        "original_price_breakdown_present": true,
+        "discounted_price_without_add_on_and_tax": 1934400,
+        "discounted_price_without_add_on_tax": 1953744,
+        "is_manual_discount_change": true,
+        "is_same_listing_price_update": false,
+        "listing_price_without_gst": 2009344
+      },
+      "price_breakdown_v3": {
+        "listing_price": 2018272,
+        "listing_price_without_gst": 2009344,
+        "listing_price_without_tax": 1986000,
+        "base_listing_price": 1934400,
+        "tax_data": {
+          "percentage": "+ TCS",
+          "numeric": "+ ₹19,344 taxes",
+          "percentage_value": 1,
+          "numeric_value": 19344
+        }
+      },
+      "discount": {
+        "value": 0
+      },
+      "discount_v3": {
+        "value": 0
+      },
+      "finance": {
+        "best": {
+          "details": {
+            "loan_amount": {
+              "min": 0,
+              "max": 1607475,
+              "best": 1205606.25
+            },
+            "roi": 13,
+            "old_roi": 13,
+            "loan_age": {
+              "min": 1,
+              "max": 5.5,
+              "best": 3
+            },
+            "emi": {
+              "best": "34,217"
+            },
+            "old_emi": {
+              "best": "34,217"
+            },
+            "max_ltv": 80,
+            "offer_applicable": false,
+            "offer_id": null,
+            "savings": 0,
+            "financeable": 1
+          }
+        }
+      },
+      "permanent_url": "/buy-used-cars/noida/mercedes-benz/c-class/c-200-avantgarde-edition-sector-4-2018/33032520/",
+      "sold": false,
+      "booked": false,
+      "waitlist_open": false,
+      "upcoming": false,
+      "on_hold": false,
+      "hold_end_time": null,
+      "soft_unpublish": false,
+      "city": "Noida",
+      "fuel_type": "petrol",
+      "transmission": "automatic",
+      "no_of_owners": 2,
+      "rto": "HR26",
+      "color": "silver",
+      "body_type": "sedan",
+      "hub": "Spinny Car Hub, Gaur City, Noida",
+      "hub_short_name": "Sector 4, Greater Noida",
+      "hub_type": "hub",
+      "procurement_category": "luxury",
+      "consumer_procurement_category": "luxury",
+      "is_max_certified": false,
+      "has_three_sixty_view": false,
+      "image_style_360": true,
+      "car_finder_verdict": null,
+      "highlight": {
+        "key": "low_km_for_age",
+        "text": "Low km for its age",
+        "detail": "18,980 km on a 2018 car: fewer km than 98% of AFS cars made 2017 to 2019"
+      },
+      "tag_status_order": 1,
+      "latest_publish_date": "2026-12-12 07:46:44",
+      "current_price_data": {
+        "adjusted_mid_listing_price": 1990000,
+        "mid_listing_price_excl_insurance_and_rc": 1986000,
+        "base_listing_price": 1934400,
+        "mid_listing_price": 1990000,
+        "adjusted_tcs": 19344,
+        "created_on": "2026-12-12 07:46:44",
+        "insurance_breakdown": {
+          "engine_size_cost": 0
+        },
+        "adjusted_base_price": 1934400,
+        "listing_price": 2009344,
+        "adjusted_mid_listing_price_excl_insurance_and_rc": 1986000
+      },
+      "waitlist": {
+        "entries": [],
+        "slots_held": 0,
+        "slots_free": 2,
+        "max_slots": 2
+      },
+      "booked_for": null,
+      "discount_list": [],
+      "emi_details": null
+    },
+    {
+      "id": 33626482,
+      "score": 3.012696140617474,
+      "make": "Tata",
+      "model": "Nexon",
+      "variant": "XZA Plus (S)",
+      "without_bg_image": {
+        "file": {
+          "moburl": "//assets.spinny.com/sp-file-system/public/2026-11-10/45a481bb711447b9abd7b3d7930697d2/raw/file.JPG",
+          "thumburl": "//assets.spinny.com/sp-file-system/public/2026-11-10/45a481bb711447b9abd7b3d7930697d2/raw/file.JPG",
+          "taburl": "//assets.spinny.com/sp-file-system/public/2026-11-10/45a481bb711447b9abd7b3d7930697d2/raw/file.JPG",
+          "absurl": "//assets.spinny.com/sp-file-system/public/2026-11-10/45a481bb711447b9abd7b3d7930697d2/raw/file.JPG"
+        },
+        "file_label": "Thumbnail Without Background"
+      },
+      "mileage": 52141,
+      "round_off_mileage": "52K",
+      "round_off_mileage_new": 52000,
+      "make_year": 2023,
+      "registration_year": 2023,
+      "price": 735000.0,
+      "emi": 12516,
+      "price_breakdown_v2": {
+        "show_discounted_pricing": false,
+        "listing_price": 739391.0,
+        "listing_price_without_tax": 735000.0,
+        "original_price": 772000.0,
+        "original_price_without_tax": 772000.0,
+        "base_listing_price": 706105.0,
+        "discount_price": 0,
+        "discount_percent": 0,
+        "new_discount_amount": 0,
+        "new_discount_percent": 0,
+        "tax_data": {
+          "percentage": null,
+          "numeric": null,
+          "percentage_value": null,
+          "numeric_value": null
+        },
+        "original_base_listing_price": 742105.0,
+        "original_price_breakdown_present": true,
+        "discounted_price_without_add_on_and_tax": 706105.0,
+        "discounted_price_without_add_on_tax": 706105.0,
+        "is_manual_discount_change": true,
+        "is_same_listing_price_update": false,
+        "listing_price_without_gst": 735000.0
+      },
+      "price_breakdown_v3": {
+        "listing_price": 739391.0,
+        "listing_price_without_gst": 735000.0,
+        "listing_price_without_tax": 731000.0,
+        "base_listing_price": 706105.0,
+        "tax_data": {
+          "percentage": null,
+          "numeric": null,
+          "percentage_value": null,
+          "numeric_value": null
+        }
+      },
+      "discount": {
+        "value": 0
+      },
+      "discount_v3": {
+        "value": 0
+      },
+      "finance": {
+        "best": {
+          "details": {
+            "loan_amount": {
+              "min": 0,
+              "max": 588000,
+              "best": 441000.0
+            },
+            "roi": 13.0,
+            "old_roi": 13.0,
+            "loan_age": {
+              "min": 1,
+              "max": 5.5,
+              "best": 3
+            },
+            "emi": {
+              "best": "12,516"
+            },
+            "old_emi": {
+              "best": "12,516"
+            },
+            "max_ltv": 80,
+            "offer_applicable": false,
+            "offer_id": null,
+            "savings": 0.0,
+            "financeable": 1
+          }
+        }
+      },
+      "permanent_url": "/buy-used-cars/noida/tata/nexon/xza-plus-s-2023/33626482/",
+      "sold": false,
+      "booked": false,
+      "waitlist_open": false,
+      "upcoming": false,
+      "on_hold": false,
+      "hold_end_time": null,
+      "soft_unpublish": false,
+      "city": "Noida",
+      "fuel_type": "petrol",
+      "transmission": "automatic",
+      "no_of_owners": 1,
+      "rto": "UP16",
+      "color": "green",
+      "body_type": "suv",
+      "hub": "Spinny Car Hub, Gaur City, Noida",
+      "hub_short_name": "Sector 4, Greater Noida",
+      "hub_type": "hub",
+      "procurement_category": "assured",
+      "consumer_procurement_category": "assured",
+      "is_max_certified": false,
+      "has_three_sixty_view": false,
+      "image_style_360": true,
+      "car_finder_verdict": null,
+      "highlight": {
+        "key": "five_star_safety",
+        "text": "5-star safety rating",
+        "detail": "5 star safety rated by GNCAP",
+        "icon": "five_star_safety.png",
+        "icon_image": "https://mda.spinny.com/sp-file-system/public/2026-11-24/highlight-icons-v1/raw/five_star_safety.png",
+        "color": "#fef5d0",
+        "gradient_from": "#ffffff",
+        "gradient_to": "#fef5d0",
+        "background_gradient": "linear-gradient(90deg, #ffffff 0%, #fef5d0 100%)",
+        "text_color": "#2e054e",
+        "border_color": "#ffffff"
+      },
+      "tag_status_order": 1,
+      "latest_publish_date": "2026-12-13 10:21:40",
+      "current_price_data": {
+        "adjusted_mid_listing_price": 735000.0,
+        "mid_listing_price_excl_insurance_and_rc": 731000.0,
+        "base_listing_price": 706105.0,
+        "mid_listing_price": 735000.0,
+        "adjusted_tcs": 0,
+        "created_on": "2026-12-13 10:21:40",
+        "insurance_breakdown": {
+          "engine_size_cost": 0.0
+        },
+        "adjusted_base_price": 706105.0,
+        "listing_price": 735000.0,
+        "adjusted_mid_listing_price_excl_insurance_and_rc": 731000.0
+      },
+      "waitlist": {
+        "entries": [],
+        "slots_held": 0,
+        "slots_free": 2,
+        "max_slots": 2
+      },
+      "booked_for": null,
+      "discount_list": [],
+      "emi_details": null
+    }
+  ]
+}

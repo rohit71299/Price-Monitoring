@@ -1,0 +1,327 @@
+{
+  "status": true,
+  "statusText": "OK",
+  "statusCode": 200,
+  "data": {
+    "count": 127,
+    "cid": 49,
+    "cookieCityId": 49,
+    "locality": "",
+    "cars": [
+      {
+        "ucid": 4130095,
+        "usedCarId": 5654717,
+        "price": 510889,
+        "formattedPrice": "₹5.11 Lakh",
+        "pi": "https://images10.gaadi.com/usedcar_image/5654717/original/4468ef187025d23ab460ad9c2214622a.jpeg?imwidth=420",
+        "imageCount": 34,
+        "myear": 2020,
+        "model": "Tata Nexon",
+        "modelName": "Nexon 2017-2020",
+        "variantName": "1.2 Revotron XZ Plus",
+        "threesixty": false,
+        "km": "46,138",
+        "ft": "Petrol",
+        "tt": "Manual",
+        "msp": 542216,
+        "priceSaving": "(Save ₹31,327)",
+        "isHeart": false,
+        "ip": 0,
+        "usedCarSkuId": "abb35a46-7a4b-45b9-9702-26426e614a69",
+        "leadForm": 1,
+        "leadFormCta": "View Seller Details",
+        "vlink": "/used-car-details/used-Tata-nexon-12-revotron-xz-plus-cars-New-Delhi_abb35a46-7a4b-45b9-9702-26426e614a69.htm?adId=46046&adType=2",
+        "position": 2,
+        "buttonDto": {},
+        "centralVariantId": 5994,
+        "active": true,
+        "inventoryStatus": 1,
+        "activeText": "Active",
+        "isBookingAllowed": false,
+        "sid": "DFDFFE396F78FE9C445BA40C96BA329B",
+        "oem": "Tata",
+        "vid": "Tata Nexon 1.2 Revotron XZ Plus",
+        "city": "New Delhi",
+        "cityId": 49,
+        "bt": "SUV",
+        "loc": "rohini courts",
+        "utype": "Dealer",
+        "tmGaadiStore": false,
+        "compare": true,
+        "brandingIcon": "https://stimg.cardekho.com/usedcar/images/icon/certified.svg",
+        "pageType": "ucr",
+        "carType": "corporate",
+        "corporateId": 17,
+        "storeId": "A6E12B5A0864E63FBF912364F2F13909",
+        "inventoryTypeLabel": "enterprise",
+        "locality": "Rohini Courts",
+        "premiumSellerIcons": {
+          "icon": "https://stimg.cardekho.com/usedcar/images/uc/C24Nlogo.svg",
+          "fullIcon": "https://stimg.cardekho.com/usedcar/images/ptnr/C24.svg"
+        },
+        "emiwidget": {
+          "title": "EMI starts",
+          "cost": "12,681",
+          "duration": "/mo",
+          "caption": "Interest calculated at 14.5% for 48 months",
+          "btntext": "Check Your Loan",
+          "btnUrl": "https://loan.cardekho.com/used-car?utm_source=cardekho&utm_medium=internal&utm_campaign=UsedCarsSRP_EMIstarts",
+          "interestRate": 14.5,
+          "loanMonth": 48
+        },
+        "similarCarsBrandingIcon": "https://stimg.cardekho.com/usedcar/Banner/certifiedMOBILE.svg",
+        "owner": 1,
+        "ownerSlug": "first-owner",
+        "invAndUserCityMismatch": false,
+        "dealerId": 77003,
+        "whatsAppEnabled": 1,
+        "trustTag": {
+          "icon": "https://stimg.cardekho.com/usedcar/icons/discounted.svg",
+          "text": "Discounted",
+          "description": "Grab instant savings worth ₹31,327"
+        },
+        "trustTags": [
+          {
+            "icon": "https://stimg.cardekho.com/usedcar/icons/discountTrusttag.svg",
+            "text": "Discounted",
+            "subText": "Grab instant savings of ₹31327"
+          }
+        ],
+        "cdCertified": false,
+        "placeholderImage": "https://stimg.cardekho.com/images/car-images/large/Tata/Tata-Nexon/5998/1552470133790/front-left-side-47.jpg",
+        "aiPriceBadge": "Great Price",
+        "isAd": true,
+        "adId": 46046,
+        "adType": 2,
+        "sort": [
+          2,
+          412.37588866735143
+        ],
+        "nearByCityInventory": false,
+        "srpChips": [
+          {
+            "id": "certified",
+            "label": "Certified"
+          },
+          {
+            "id": "warranty",
+            "label": "Warranty"
+          },
+          {
+            "id": "rc-transfer",
+            "label": "RC transfer"
+          },
+          {
+            "id": "buyback",
+            "label": "BuyBack"
+          }
+        ],
+        "rto": "HR06"
+      },
+      {
+        "ucid": 4136983,
+        "usedCarId": 5715908,
+        "price": 820000,
+        "formattedPrice": "₹8.20 Lakh",
+        "pi": "https://images10.gaadi.com/usedcar_image/5715908/original/processed_e4cf8aaa-38c6-48ec-a1ed-c798f33e4971.jpg?imwidth=420",
+        "imageCount": 20,
+        "myear": 2023,
+        "model": "Tata Nexon",
+        "modelName": "Nexon",
+        "variantName": "Fearless S DT",
+        "threesixty": false,
+        "km": "16,000",
+        "ft": "Petrol",
+        "tt": "Manual",
+        "msp": 820000,
+        "priceSaving": "",
+        "isHeart": false,
+        "ip": 0,
+        "usedCarSkuId": "298bf13d-434a-4e63-ae64-8f41ab497e3e",
+        "leadForm": 1,
+        "leadFormCta": "View Seller Details",
+        "vlink": "/used-car-details/used-Tata-nexon-fearless-s-dt-cars-New-Delhi_298bf13d-434a-4e63-ae64-8f41ab497e3e.htm",
+        "position": 3,
+        "buttonDto": {},
+        "centralVariantId": 11131,
+        "active": true,
+        "inventoryStatus": 1,
+        "activeText": "Active",
+        "isBookingAllowed": false,
+        "sid": "AB6CE601D550B26A062DE242042CBEE2",
+        "oem": "Tata",
+        "vid": "Tata Nexon Fearless S DT",
+        "city": "New Delhi",
+        "cityId": 49,
+        "bt": "SUV",
+        "loc": "ashok vihar",
+        "utype": "Dealer",
+        "tmGaadiStore": false,
+        "compare": true,
+        "brandingIcon": "",
+        "pageType": "cls",
+        "carType": "partner",
+        "corporateId": 7,
+        "storeId": "2516DD522F27C085680E70D1A2E25269",
+        "inventoryTypeLabel": "partner",
+        "locality": "Ashok Vihar",
+        "premiumSellerIcons": {
+          "icon": "",
+          "fullIcon": ""
+        },
+        "emiwidget": {
+          "title": "EMI starts",
+          "cost": "20,353",
+          "duration": "/mo",
+          "caption": "Interest calculated at 14.5% for 48 months",
+          "btntext": "Check Your Loan",
+          "btnUrl": "https://loan.cardekho.com/used-car?utm_source=cardekho&utm_medium=internal&utm_campaign=UsedCarsSRP_EMIstarts",
+          "interestRate": 14.5,
+          "loanMonth": 48
+        },
+        "similarCarsBrandingIcon": "",
+        "owner": 2,
+        "ownerSlug": "second-owner",
+        "invAndUserCityMismatch": false,
+        "dealerId": 4025,
+        "whatsAppEnabled": 1,
+        "trustTags": [],
+        "cdCertified": false,
+        "placeholderImage": "https://stimg.cardekho.com/images/car-images/large/Tata/Nexon/9675/1756364589804/front-left-side-47.jpg",
+        "aiPriceBadge": "Great Price",
+        "sort": [
+          2,
+          414.31193944661356
+        ],
+        "nearByCityInventory": false,
+        "srpChips": [],
+        "rto": "DL10"
+      },
+      {
+        "ucid": 0,
+        "usedCarId": 5792912,
+        "price": 905000,
+        "formattedPrice": "₹9.05 Lakh",
+        "pi": "https://images10.gaadi.com/usedcar_image/5792912/original/processed_dc0f4058-0887-422b-9ec7-8f7d9821ad09.jpg?imwidth=420",
+        "imageCount": 21,
+        "myear": 2023,
+        "model": "Tata Nexon",
+        "modelName": "Nexon",
+        "variantName": "Fearless Plus DT DCA",
+        "threesixty": false,
+        "km": "17,500",
+        "ft": "Petrol",
+        "tt": "Automatic",
+        "msp": 905000,
+        "priceSaving": "",
+        "isHeart": false,
+        "ip": 0,
+        "usedCarSkuId": "8e43cf15-68a1-4adc-9a28-f97e42686413",
+        "leadForm": 1,
+        "leadFormCta": "View Seller Details",
+        "vlink": "/used-car-details/used-Tata-nexon-fearless-plus-dt-dca-cars-New-Delhi_8e43cf15-68a1-4adc-9a28-f97e42686413.htm",
+        "position": 4,
+        "buttonDto": {},
+        "centralVariantId": 11163,
+        "active": true,
+        "inventoryStatus": 1,
+        "activeText": "Active",
+        "isBookingAllowed": false,
+        "sid": "",
+        "oem": "Tata",
+        "vid": "Tata Nexon Fearless Plus DT DCA",
+        "city": "New Delhi",
+        "cityId": 49,
+        "bt": "SUV",
+        "loc": "Ashok Vihar",
+        "utype": "Dealer",
+        "tmGaadiStore": false,
+        "compare": true,
+        "brandingIcon": "",
+        "pageType": "cls",
+        "carType": "partner",
+        "corporateId": 7,
+        "storeId": "7BCF95E0095578231FDA492D84B7801F",
+        "inventoryTypeLabel": "partner",
+        "locality": "Ashok Vihar",
+        "premiumSellerIcons": {
+          "icon": "",
+          "fullIcon": ""
+        },
+        "emiwidget": {
+          "title": "EMI starts",
+          "cost": "22,463",
+          "duration": "/mo",
+          "caption": "Interest calculated at 14.5% for 48 months",
+          "btntext": "Check Your Loan",
+          "btnUrl": "https://loan.cardekho.com/used-car?utm_source=cardekho&utm_medium=internal&utm_campaign=UsedCarsSRP_EMIstarts",
+          "interestRate": 14.5,
+          "loanMonth": 48
+        },
+        "similarCarsBrandingIcon": "",
+        "owner": 1,
+        "ownerSlug": "first-owner",
+        "invAndUserCityMismatch": false,
+        "dealerId": 28048,
+        "whatsAppEnabled": 1,
+        "trustTag": {
+          "text": "Finance Available",
+          "description": "Easy financing option provided by seller",
+          "icon": "https://stimg.cardekho.com/usedcar/icons/GSTpupee.svg"
+        },
+        "trustTags": [
+          {
+            "text": "Finance Available",
+            "subText": "Easy financing option provided by seller",
+            "icon": "https://stimg.cardekho.com/usedcar/icons/gst-benefit-w.svg"
+          },
+          {
+            "text": "Warranty",
+            "subText": "Seller provided car warranty available",
+            "icon": "https://stimg.cardekho.com/usedcar/icons/1-year-warranty-w.svg"
+          }
+        ],
+        "cdCertified": false,
+        "placeholderImage": "https://stimg.cardekho.com/images/car-images/large/Tata/Nexon/9675/1756364589804/front-left-side-47.jpg",
+        "aiPriceBadge": "Above Market",
+        "sort": [
+          2,
+          414
+        ],
+        "nearByCityInventory": false,
+        "srpChips": [
+          {
+            "id": "warranty",
+            "label": "Warranty"
+          },
+          {
+            "id": "finance",
+            "label": "Finance"
+          },
+          {
+            "id": "rc-transfer",
+            "label": "RC transfer"
+          },
+          {
+            "id": "home-test-drive",
+            "label": "Home test drive"
+          },
+          {
+            "id": "insured",
+            "label": "Insured till Dec 2026"
+          }
+        ],
+        "rto": "DL08"
+      }
+    ],
+    "from": 20,
+    "pagination": {
+      "common": 17,
+      "commonFeature": 2,
+      "carAd": 0,
+      "carAd2": 1
+    },
+    "cookieCityName": "New Delhi",
+    "url": "used-tata-nexon+cars+in+new-delhi"
+  }
+}

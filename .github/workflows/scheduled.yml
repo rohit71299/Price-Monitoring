@@ -1,0 +1,46 @@
+name: Scheduled scrape
+
+on:
+  schedule:
+    - cron: "30 0,12 * * *"   # 06:00 and 18:00 IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write   # for the alert issue
+
+concurrency:
+  group: scheduled-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scrapers/pyproject.toml
+
+      - name: Install scrapers
+        run: pip install -e scrapers
+
+      - name: Scrape popular models (scrapers/config/popular.toml)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SCRAPER_REQUEST_DELAY_SECONDS: "2"
+        run: python -m scrapers.run_scheduled --summary-file scrape-summary.md
+
+      # Runs when any step failed, including run_scheduled exiting 1 because a
+      # site returned zero listings across all its searches.
+      - name: Alert
+        if: failure()
+        uses: ./.github/actions/scrape-alert
+        with:
+          title: "Scheduled scrape failed or a site returned no listings"
+          summary-file: scrape-summary.md
+          github-token: ${{ github.token }}
