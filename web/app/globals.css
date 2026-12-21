@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #191919;
-  --text-secondary: #666666;
-  --surface-2: #f6f7f9;
-  --border: #e3e5e8;
-  --accent: #1f6fd0;
-  --link: #1f6fd0;
-  --best-bg: #eaf7ee;
+  --background: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --foreground: #0f172a;
+  --text-secondary: #5b6474;
+  --border: #e2e7ef;
+  --accent: #2459e0;
+  --accent-hover: #1c48bb;
+  --accent-soft: #e8efff;
+  --link: #2459e0;
+  --best-bg: #ecf8f0;
+  --best-border: #9fd8b1;
   --best-badge: #0a7c1f;
+  --saving: #0a7c1f;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 2px 4px rgb(15 23 42 / 0.06), 0 24px 48px rgb(15 23 42 / 0.12);
+
+  /* Hero stays dark in both themes. */
+  --hero-from: #0a1224;
+  --hero-to: #142a57;
 
   /* Price history chart (dataviz reference palette, validated). */
   --chart-surface: #ffffff;
@@ -19,19 +30,26 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #191919;
-    --foreground: #efefef;
-    --text-secondary: #9c9c9c;
-    --surface-2: #222326;
-    --border: #34363a;
-    --accent: #2f7fe0;
-    --link: #6aa8f0;
-    --best-bg: #13281a;
+    --background: #0b1020;
+    --surface: #131a2c;
+    --surface-2: #1a2237;
+    --foreground: #e8ecf4;
+    --text-secondary: #9aa4b8;
+    --border: #273149;
+    --accent: #4a7dff;
+    --accent-hover: #6a94ff;
+    --accent-soft: #1a2750;
+    --link: #7ea3ff;
+    --best-bg: #10261a;
+    --best-border: #1f6b38;
     --best-badge: #0a8a22;
+    --saving: #4cc26b;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 24px 48px rgb(0 0 0 / 0.4);
 
-    --chart-surface: #191919;
+    --chart-surface: #131a2c;
     --chart-series: #338ced;
-    --chart-grid: #2c2c2c;
+    --chart-grid: #273149;
   }
 }
 
@@ -48,17 +66,225 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-.field {
-  height: 2.5rem;
+@layer components {
+.card {
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  background: var(--background);
-  padding: 0 0.75rem;
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.field {
+  height: 2.75rem;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 0 0.875rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
 }
 .field:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 }
+.field-sm {
+  height: 2.25rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.15s;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+:is(.btn-primary, .btn-ghost, .chip):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.chip:hover {
+  border-color: var(--accent);
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.chip[aria-pressed="false"] img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.spec {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.375rem;
+  background: var(--surface-2);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+}
+
+/* --- Hero --------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(60rem 30rem at 85% 10%, rgb(74 125 255 / 0.35), transparent 60%),
+    radial-gradient(40rem 20rem at 0% 100%, rgb(225 29 72 / 0.18), transparent 60%),
+    linear-gradient(160deg, var(--hero-from), var(--hero-to));
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  pointer-events: none;
+}
+
+.road-dashes {
+  animation: road 0.9s linear infinite;
+}
+@keyframes road {
+  to {
+    transform: translateX(-80px);
+  }
+}
+.car-body {
+  animation: bob 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+.wheel {
+  animation: spin 0.8s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.float-tag {
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--border) 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-dashes,
+  .car-body,
+  .wheel,
+  .float-tag,
+  .fade-up,
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* --- Dialog ----------------------------------------------------------------- */
+
+dialog.sheet {
+  margin: auto;
+  width: min(44rem, calc(100vw - 2rem));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--foreground);
+  padding: 0;
+  box-shadow: var(--shadow-lg);
+}
+dialog.sheet::backdrop {
+  background: rgb(8 12 24 / 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* --- Price history chart ---------------------------------------------------- */
 
 .chart-axis {
   fill: var(--text-secondary);
@@ -80,7 +306,7 @@ body {
   padding: 6px 10px;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--background);
+  background: var(--surface);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
   font-size: 12px;
   white-space: nowrap;
