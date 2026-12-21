@@ -16,7 +16,7 @@ dev = ["pytest>=8", "ruff>=0.6"]
 # This directory *is* the `scrapers` package, so modules are imported as
 # `scrapers.core...` and run from the repo root: `python -m scrapers.automobile.cars24`.
 [tool.hatch.build.targets.wheel]
-only-include = ["__init__.py", "core", "automobile", "config", "registry.py", "pipeline.py", "run_scheduled.py", "run_request.py"]
+only-include = ["__init__.py", "core", "automobile", "motorcycle", "config", "registry.py", "pipeline.py", "run_scheduled.py", "run_request.py"]
 sources = { "" = "scrapers" }
 # Editable installs put the repo root on sys.path so `import scrapers` works.
 dev-mode-dirs = [".."]

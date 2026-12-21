@@ -17,3 +17,17 @@ queries = [
   "Kia Seltos",
   "Mahindra XUV700",
 ]
+
+[motorcycle]
+limit = 40
+cities = ["Delhi", "Mumbai", "Bengaluru", "Pune", "Hyderabad", "Chennai"]
+queries = [
+  "Royal Enfield Classic 350",
+  "Royal Enfield Hunter 350",
+  "Honda Activa",
+  "Bajaj Pulsar",
+  "TVS Apache",
+  "Yamaha FZ",
+  "Hero Splendor",
+  "KTM Duke",
+]

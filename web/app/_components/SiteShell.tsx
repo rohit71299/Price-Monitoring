@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-import { SearchApp } from "./_components/SearchApp";
+import { sitesSentence, VERTICAL_LIST, VERTICALS, type VerticalSlug } from "@/lib/catalog";
+
+import { SearchApp } from "./SearchApp";
 
 function BrandMark() {
   return (
@@ -20,29 +22,56 @@ function BrandMark() {
   );
 }
 
-export default function Home() {
+function VerticalTabs({ current }: { current: VerticalSlug }) {
+  return (
+    <nav aria-label="What are you buying?" className="flex rounded-full border border-white/15 bg-white/10 p-1 text-sm backdrop-blur-md">
+      {VERTICAL_LIST.map((v) => {
+        const active = v.slug === current;
+        return (
+          <Link
+            key={v.slug}
+            href={`/${v.slug}`}
+            aria-current={active ? "page" : undefined}
+            className={`rounded-full px-4 py-1.5 font-semibold transition-colors ${
+              active ? "bg-white text-slate-900 shadow-sm" : "text-blue-100/80 hover:text-white"
+            }`}
+          >
+            {v.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+/** Header, search page and footer for one vertical (/cars or /bikes). */
+export function SiteShell({ vertical }: { vertical: VerticalSlug }) {
+  const v = VERTICALS[vertical];
   return (
     <div className="flex flex-1 flex-col">
       <header className="absolute inset-x-0 top-0 z-20">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 text-white">
-          <Link href="/" className="flex items-center gap-2.5">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Price Monitor home">
             <BrandMark />
             <span className="text-lg font-bold tracking-tight">
               Price<span className="text-blue-300">Monitor</span>
             </span>
           </Link>
-          <span className="hidden text-sm text-blue-100/70 sm:inline">Used-car price comparison · India</span>
+          <div className="flex items-center gap-4">
+            <span className="hidden text-sm text-blue-100/70 md:inline">Used-{v.noun} price comparison · India</span>
+            <VerticalTabs current={vertical} />
+          </div>
         </div>
       </header>
 
       <main className="flex flex-1 flex-col">
-        <SearchApp />
+        <SearchApp key={vertical} vertical={vertical} />
       </main>
 
       <footer className="border-t border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-[var(--text-secondary)] sm:flex-row sm:justify-between">
           <p>Prices are collected from public listings and may have changed; always confirm on the seller’s site.</p>
-          <p>Not affiliated with Cars24, CarDekho or Spinny. Logos belong to their owners.</p>
+          <p>Not affiliated with {sitesSentence(v.sources).replace(" and ", " or ")}. Logos belong to their owners.</p>
         </div>
       </footer>
     </div>

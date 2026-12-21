@@ -6,12 +6,20 @@ from scrapers.automobile.cardekho import CarDekhoScraper
 from scrapers.automobile.cars24 import Cars24Scraper
 from scrapers.automobile.spinny import SpinnyScraper
 from scrapers.core.base import BaseScraper
+from scrapers.motorcycle.bikedekho import BikeDekhoScraper
+from scrapers.motorcycle.bikewale import BikeWaleScraper
+from scrapers.motorcycle.droom import DroomScraper
 
 SCRAPERS: dict[str, dict[str, type[BaseScraper]]] = {
     "automobile": {
         Cars24Scraper.source: Cars24Scraper,
         CarDekhoScraper.source: CarDekhoScraper,
         SpinnyScraper.source: SpinnyScraper,
+    },
+    "motorcycle": {
+        BikeWaleScraper.source: BikeWaleScraper,
+        BikeDekhoScraper.source: BikeDekhoScraper,
+        DroomScraper.source: DroomScraper,
     },
 }
 
