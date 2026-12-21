@@ -8,6 +8,12 @@ The search is a URL slug: "Tata Nexon" in "Delhi" ->
 silently drops parts it doesn't recognise (searching for "Foo Bar" returns
 every car in the city), so the slug it echoes back is checked against the one
 sent. Pagination sends back the previous response's `from` and `pagination`.
+
+Some names are a family of models on CarDekho: there is no "Maruti Alto",
+only "Alto 800" and "Alto K10". When the model isn't recognised, the scraper
+reads the make's used-car page, takes the model slugs that extend the one
+searched for ("maruti-alto" -> "maruti-alto-800", "maruti-alto-k10"), and
+searches each of them.
 CarDekho returns no pincode, so `pincode` is always None.
 
 CLI (from the repo root):
@@ -78,19 +84,43 @@ def _to_int(value: Any) -> int | None:
 # --- request building -------------------------------------------------------
 
 
-def build_search_string(query: str, city: str | None = None) -> str:
-    """('Tata Nexon', 'Delhi') -> 'used-tata-nexon+cars+in+new-delhi'."""
+def car_slug(query: str) -> str:
+    """'Maruti Suzuki Alto' -> 'maruti-alto'."""
     car = " ".join(query.lower().split())
     for alias in sorted(MAKE_ALIASES, key=len, reverse=True):
         if car == alias or car.startswith(alias + " "):
             car = MAKE_ALIASES[alias] + car[len(alias):]
             break
-    car_slug = _slug(car)
-    search = f"used-{car_slug}+cars" if car_slug else "used-cars"
-    if city:
-        name = " ".join(city.lower().split())
-        search += "+in+" + _slug(CITY_ALIASES.get(name, name))
-    return search
+    return _slug(car)
+
+
+def city_slug(city: str | None) -> str:
+    """'Delhi' -> 'new-delhi'; '' for no city."""
+    if not city:
+        return ""
+    name = " ".join(city.lower().split())
+    return _slug(CITY_ALIASES.get(name, name))
+
+
+def search_string(car: str, city: str = "") -> str:
+    """('tata-nexon', 'new-delhi') -> 'used-tata-nexon+cars+in+new-delhi'."""
+    search = f"used-{car}+cars" if car else "used-cars"
+    return f"{search}+in+{city}" if city else search
+
+
+def build_search_string(query: str, city: str | None = None) -> str:
+    """('Tata Nexon', 'Delhi') -> 'used-tata-nexon+cars+in+new-delhi'."""
+    return search_string(car_slug(query), city_slug(city))
+
+
+def family_slugs(html: str, car: str) -> list[str]:
+    """Model slugs on a CarDekho page that extend `car` ('maruti-alto' -> 'maruti-alto-800')."""
+    found = re.findall(rf"used-({re.escape(car)}-[a-z0-9-]+?)\+cars", html)
+    return sorted(set(found))
+
+
+class CarNotRecognised(ValueError):
+    """CarDekho dropped the car from the search (it isn't one of its model names)."""
 
 
 def check_understood(sent: str, echoed: str | None, query: str, city: str | None) -> None:
@@ -98,7 +128,7 @@ def check_understood(sent: str, echoed: str | None, query: str, city: str | None
     sent_car, _, sent_city = sent.partition("+in+")
     echoed_car, _, echoed_city = (echoed or "").partition("+in+")
     if sent_car != echoed_car:
-        raise ValueError(f"CarDekho did not recognise the car {query!r}")
+        raise CarNotRecognised(f"CarDekho did not recognise the car {query!r}")
     if sent_city and not echoed_city:
         raise ValueError(f"CarDekho did not recognise the city {city!r}")
 
@@ -182,10 +212,33 @@ class CarDekhoScraper(BaseScraper):
         """
         if pincode:
             log.info("cardekho searches by city only; ignoring pincode %s", pincode)
-        search = build_search_string(query, city)
-        params = {**BASE_PARAMS, "searchstring": search, "pagefrom": "0"}
+        car, city_part = car_slug(query), city_slug(city)
         scraped_at = datetime.now(UTC)
+        try:
+            return self._collect(search_string(car, city_part), query, city, limit, scraped_at)
+        except CarNotRecognised:
+            models = self._model_family(car, city_part)
+            if not models:
+                raise
+        log.info("cardekho: %r is a family of models; searching %s", query, ", ".join(models))
+        found: dict[str, Listing] = {}
+        for i, model in enumerate(models):
+            share = -(-(limit - len(found)) // (len(models) - i))  # even split of what's left
+            try:
+                listings = self._collect(search_string(model, city_part), query, city, share,
+                                         scraped_at)
+            except CarNotRecognised:
+                log.info("cardekho: skipping %s, not recognised", model)
+                continue
+            for listing in listings:
+                found.setdefault(listing.url, listing)
+        return list(found.values())[:limit]
 
+    def _collect(
+        self, search: str, query: str, city: str | None, limit: int, scraped_at: datetime
+    ) -> list[Listing]:
+        """Page through one search string until `limit` listings or the end."""
+        params = {**BASE_PARAMS, "searchstring": search, "pagefrom": "0"}
         found: dict[str, Listing] = {}  # by URL: sponsored cars can repeat across pages
         first_page = True
         while len(found) < limit:
@@ -216,6 +269,25 @@ class CarDekhoScraper(BaseScraper):
             params["pagination"] = json.dumps(data.get("pagination") or {}, separators=(",", ":"))
         return list(found.values())[:limit]
 
+    def _model_family(self, car: str, city: str) -> list[str]:
+        """Model slugs extending `car`, read from the make's used-car pages ([] if none).
+
+        Tries the make (every shorter prefix of the slug, longest first, so
+        "land-rover-range" finds "land-rover"). Each page links only its popular
+        models, so the city page and the all-India page are combined.
+        """
+        parts = car.split("-")
+        for n in range(len(parts) - 1, 0, -1):
+            make = "-".join(parts[:n])
+            models: set[str] = set()
+            for where in dict.fromkeys((city, "")):
+                html = self.http.get(urljoin(SITE_URL, search_string(make, where)),
+                                     params={}, headers=self._page_headers()).text
+                models.update(family_slugs(html, car))
+            if models:
+                return sorted(models)
+        return []
+
     def _fetch(self, params: dict[str, str]) -> dict[str, Any]:
         resp = self.http.get(API_URL, params=params, headers=self._api_headers())
         payload = resp.json()
@@ -224,6 +296,15 @@ class CarDekhoScraper(BaseScraper):
                 f"CarDekho API error: {payload.get('statusCode')} {payload.get('statusText')}"
             )
         return payload
+
+    @staticmethod
+    def _page_headers() -> dict[str, str]:
+        return {
+            "accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "sec-fetch-dest": "document",
+            "sec-fetch-mode": "navigate",
+            "sec-fetch-site": "none",
+        }
 
     @staticmethod
     def _api_headers() -> dict[str, str]:
