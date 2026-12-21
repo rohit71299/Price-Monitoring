@@ -16,6 +16,7 @@ from scrapers.automobile.cardekho import (
     CarDekhoScraper,
     build_search_string,
     check_understood,
+    family_slugs,
     parse_response,
 )
 
@@ -127,6 +128,7 @@ def test_check_understood() -> None:
 class FakeResponse:
     def __init__(self, payload):
         self._payload = payload
+        self.text = payload if isinstance(payload, str) else ""
 
     def json(self):
         return self._payload
@@ -197,9 +199,61 @@ def test_search_stops_when_page_adds_nothing() -> None:
 
 
 def test_search_rejects_unrecognised_query() -> None:
-    http = FakeHttp([page(FIXTURE["data"]["cars"], next_from=20, url="used-cars+in+new-delhi")])
+    # The make pages ("foo", in Delhi and all of India) link no "foo-bar-*" models.
+    http = FakeHttp([page(FIXTURE["data"]["cars"], next_from=20, url="used-cars+in+new-delhi"),
+                     "<html></html>", "<html></html>"])
     with pytest.raises(ValueError, match="did not recognise the car"):
         CarDekhoScraper(http).search("Foo Bar", "Delhi")
+
+
+def test_family_slugs() -> None:
+    html = ('<a href="/used-maruti-alto-800+cars+in+new-delhi">Alto 800</a>'
+            '<a href="/used-maruti-alto-k10+cars+in+new-delhi">Alto K10</a>'
+            '<a href="/used-maruti-swift+cars+in+new-delhi">Swift</a>'
+            '<a href="/used-maruti-alto-800+cars">again</a>')
+    assert family_slugs(html, "maruti-alto") == ["maruti-alto-800", "maruti-alto-k10"]
+    assert family_slugs(html, "maruti-swift") == []
+
+
+def alto(cars, model, *, next_from=20, count=127):
+    return page(cars, next_from=next_from, count=count, url=f"used-{model}+cars+in+new-delhi")
+
+
+def test_search_falls_back_to_model_family() -> None:
+    a, b, c = FIXTURE["data"]["cars"]
+    city_page = '<a href="/used-maruti-alto-k10+cars+in+new-delhi">K10</a>'
+    india_page = '<a href="/used-maruti-alto-800+cars">800</a>'
+    http = FakeHttp([
+        page([a], next_from=20, url="used-cars+in+new-delhi"),  # "maruti-alto" dropped
+        city_page,
+        india_page,
+        alto([a, b], "maruti-alto-800", count=2),
+        alto([b, c], "maruti-alto-k10", count=2),  # b repeats: kept once
+    ])
+
+    results = CarDekhoScraper(http).search("Maruti Alto", "Delhi", limit=10)
+
+    assert len(results) == 3
+    pages = [call["url"] for call in http.calls[1:3]]
+    assert pages == ["https://www.cardekho.com/used-maruti+cars+in+new-delhi",
+                     "https://www.cardekho.com/used-maruti+cars"]
+    searched = [call["params"]["searchstring"] for call in http.calls[3:]]
+    assert searched == ["used-maruti-alto-800+cars+in+new-delhi",
+                        "used-maruti-alto-k10+cars+in+new-delhi"]
+
+
+def test_family_search_splits_the_limit() -> None:
+    a, b, c = FIXTURE["data"]["cars"]
+    http = FakeHttp([
+        page([a], next_from=20, url="used-cars+in+new-delhi"),
+        ('<a href="/used-maruti-alto-800+cars+in+new-delhi"></a>'
+         '<a href="/used-maruti-alto-k10+cars+in+new-delhi"></a>'),
+        "",
+        alto([a, b, c], "maruti-alto-800"),
+        alto([b, c, a], "maruti-alto-k10"),
+    ])
+    results = CarDekhoScraper(http).search("Maruti Alto", "Delhi", limit=2)
+    assert len(results) == 2  # one from each model's share
 
 
 def test_api_error_status_raises() -> None:
