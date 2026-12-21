@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Price Monitor",
-  description: "Compare used-car prices across Cars24, CarDekho and Spinny.",
+  title: "Price Monitor — compare used-car prices",
+  description: "Compare used-car prices across Cars24, CarDekho and Spinny, with the cheapest highlighted and price history for every listing.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

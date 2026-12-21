@@ -44,3 +44,18 @@ export function keyAttributes(listing: Listing): string[] {
   if (typeof a.owners === "number" && a.owners > 0) facts.push(`${ordinal(a.owners)} owner`);
   return facts;
 }
+
+/** Middle value of a list of prices (the "typical" price). */
+export function median(values: number[]): number | null {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+/** "₹42,000 below typical" style comparison; null when within 1% of the median. */
+export function versusTypical(price: number, typical: number | null): { below: boolean; text: string } | null {
+  if (!typical || Math.abs(price - typical) < typical * 0.01) return null;
+  const below = price < typical;
+  return { below, text: `${formatINRShort(Math.abs(price - typical))} ${below ? "below" : "above"} typical` };
+}
