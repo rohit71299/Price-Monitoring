@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 
-import { CATEGORIES, DEFAULT_LOCATION, DEFAULT_PINCODE, POPULAR_SEARCHES, SOURCES } from "@/lib/catalog";
+import { CATEGORIES, DEFAULT_LOCATION, POPULAR_SEARCHES, SOURCES } from "@/lib/catalog";
 import type { Listing, ScrapeRequest } from "@/lib/types";
 
 import { HeroCar } from "./CarArt";
@@ -17,7 +17,7 @@ const POLL_MS = 4000;
 const POLL_TIMEOUT_MS = 6 * 60_000;
 const PAGE = 24;
 
-type Form = { q: string; category: string; location: string; pincode: string };
+type Form = { q: string; category: string; location: string };
 
 type Phase =
   | { kind: "idle" }
@@ -60,7 +60,6 @@ export function SearchApp() {
     q: "",
     category: CATEGORIES[0].value,
     location: DEFAULT_LOCATION,
-    pincode: DEFAULT_PINCODE,
   });
   const [submitted, setSubmitted] = useState<Form | null>(null);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
@@ -73,7 +72,7 @@ export function SearchApp() {
   const generation = useRef(0);
 
   const params = (f: Form) =>
-    new URLSearchParams({ q: f.q, category: f.category, location: f.location, pincode: f.pincode });
+    new URLSearchParams({ q: f.q, category: f.category, location: f.location });
 
   function showResults(results: Listing[]) {
     setFilters(emptyFilters(new Set(results.map((l) => l.source))));
@@ -208,7 +207,7 @@ export function SearchApp() {
       </section>
 
       <div className="relative z-10 mx-auto -mt-20 w-full max-w-6xl px-4">
-        <form onSubmit={onSubmit} className="card grid gap-3 p-4 shadow-[var(--shadow-lg)] sm:p-5 md:grid-cols-[2.2fr_1fr_1.2fr_0.9fr_auto] md:items-end">
+        <form onSubmit={onSubmit} className="card grid gap-3 p-4 shadow-[var(--shadow-lg)] sm:p-5 md:grid-cols-[2.2fr_1fr_1.3fr_auto] md:items-end">
           <Field label="Which car?">
             <input
               className="field text-base"
@@ -233,19 +232,9 @@ export function SearchApp() {
             <input
               className="field"
               maxLength={60}
+              placeholder="e.g. Delhi, Mumbai"
               value={form.location}
               onChange={(e) => setForm({ ...form, location: e.target.value })}
-            />
-          </Field>
-          <Field label="Pincode">
-            <input
-              className="field"
-              inputMode="numeric"
-              pattern="[1-9][0-9]{5}"
-              title="6-digit pincode"
-              maxLength={6}
-              value={form.pincode}
-              onChange={(e) => setForm({ ...form, pincode: e.target.value.replace(/\D/g, "") })}
             />
           </Field>
           <button type="submit" disabled={busy} className="btn-primary h-11 px-6">

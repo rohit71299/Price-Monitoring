@@ -29,7 +29,6 @@ export const POPULAR_SEARCHES = [
 ] as const;
 
 export const DEFAULT_LOCATION = "Delhi";
-export const DEFAULT_PINCODE = "110001";
 
 export function isCategory(value: string): value is Category {
   return CATEGORIES.some((c) => c.value === value);
