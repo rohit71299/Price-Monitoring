@@ -2,9 +2,10 @@
 
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 
-import { CATEGORIES, DEFAULT_LOCATION, POPULAR_SEARCHES, SOURCES } from "@/lib/catalog";
+import { DEFAULT_LOCATION, SOURCES, sitesSentence, VERTICALS, type VerticalSlug } from "@/lib/catalog";
 import type { Listing, ScrapeRequest } from "@/lib/types";
 
+import { HeroBike } from "./BikeArt";
 import { HeroCar } from "./CarArt";
 import { emptyFilters, Filters, type FilterState, type SortKey } from "./Filters";
 import { formatINR, formatINRShort, median } from "./format";
@@ -51,14 +52,14 @@ const SORTERS: Record<SortKey, (a: Listing, b: Listing) => number> = {
   "km-asc": (a, b) => km(a) - km(b) || a.price - b.price,
 };
 
-const SITE_KEYS = Object.keys(SOURCES);
-const SITE_NAMES = Object.values(SOURCES).map((s) => s.label);
-const sitesSentence = `${SITE_NAMES.slice(0, -1).join(", ")} and ${SITE_NAMES.at(-1)}`;
-
-export function SearchApp() {
+/** The search page for one vertical (/cars or /bikes). */
+export function SearchApp({ vertical }: { vertical: VerticalSlug }) {
+  const v = VERTICALS[vertical];
+  const siteKeys = v.sources;
+  const sites = sitesSentence(siteKeys);
   const [form, setForm] = useState<Form>({
     q: "",
-    category: CATEGORIES[0].value,
+    category: v.category,
     location: DEFAULT_LOCATION,
   });
   const [submitted, setSubmitted] = useState<Form | null>(null);
@@ -183,50 +184,45 @@ export function SearchApp() {
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-4 pb-24 pt-24 sm:pb-28 sm:pt-28 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-blue-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden /> Live prices from {SITE_NAMES.length} sites
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden /> Live prices from {siteKeys.length} sites
             </p>
             <h1 className="mt-4 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
               Find the best price on your{" "}
-              <span className="bg-gradient-to-r from-amber-300 to-rose-400 bg-clip-text text-transparent">next car</span>
+              <span className="bg-gradient-to-r from-amber-300 to-rose-400 bg-clip-text text-transparent">next {v.noun}</span>
             </h1>
             <p className="mt-4 max-w-lg text-base text-blue-100/80 sm:text-lg">
-              One search compares used-car listings on {sitesSentence}, highlights the cheapest, and tracks how prices
+              One search compares used-{v.noun} listings on {sites}, highlights the cheapest, and tracks how prices
               change.
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="float-tag absolute -top-2 right-6 z-10 hidden sm:block rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-sm shadow-lg backdrop-blur-md">
-              <div className="text-xs text-blue-100/80">Lowest across {SITE_NAMES.length} sites</div>
+              <div className="text-xs text-blue-100/80">Lowest across {siteKeys.length} sites</div>
               <div className="font-bold">
                 <span className="text-emerald-300">★</span> Cheapest highlighted
               </div>
             </div>
-            <HeroCar className="w-full drop-shadow-2xl" />
+            {vertical === "bikes" ? (
+              <HeroBike className="w-full drop-shadow-2xl" />
+            ) : (
+              <HeroCar className="w-full drop-shadow-2xl" />
+            )}
           </div>
         </div>
       </section>
 
       <div className="relative z-10 mx-auto -mt-20 w-full max-w-6xl px-4">
-        <form onSubmit={onSubmit} className="card grid gap-3 p-4 shadow-[var(--shadow-lg)] sm:p-5 md:grid-cols-[2.2fr_1fr_1.3fr_auto] md:items-end">
-          <Field label="Which car?">
+        <form onSubmit={onSubmit} className="card grid gap-3 p-4 shadow-[var(--shadow-lg)] sm:p-5 md:grid-cols-[2.4fr_1.3fr_auto] md:items-end">
+          <Field label={`Which ${v.noun}?`}>
             <input
               className="field text-base"
               required
               minLength={2}
               maxLength={80}
-              placeholder="e.g. Tata Nexon, Hyundai Creta"
+              placeholder={v.placeholder}
               value={form.q}
               onChange={(e) => setForm({ ...form, q: e.target.value })}
             />
-          </Field>
-          <Field label="Category">
-            <select className="field" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
-              {CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
           </Field>
           <Field label="City">
             <input
@@ -254,7 +250,7 @@ export function SearchApp() {
         <div className="mt-4 flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[var(--text-secondary)]">Popular:</span>
-            {POPULAR_SEARCHES.map((q) => (
+            {v.popular.map((q) => (
               <button key={q} type="button" className="chip" disabled={busy} onClick={() => quickSearch(q)}>
                 {q}
               </button>
@@ -266,7 +262,7 @@ export function SearchApp() {
           <span className="text-xs font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
             Comparing prices on
           </span>
-          {SITE_KEYS.map((s) => (
+          {siteKeys.map((s) => (
             <SiteLogo key={s} source={s} size={28} className="text-base" />
           ))}
         </div>
@@ -275,16 +271,16 @@ export function SearchApp() {
       {/* ---------- Results ---------- */}
       <div ref={resultsRef} className="mx-auto w-full max-w-6xl scroll-mt-4 px-4 pb-16 pt-8">
         <div aria-live="polite" className="flex flex-col gap-5">
-          {phase.kind === "idle" && <HowItWorks />}
+          {phase.kind === "idle" && <HowItWorks sites={sites} />}
 
           {phase.kind === "searching" && <Skeleton />}
 
-          {phase.kind === "scraping" && <ScrapeProgress phase={phase} query={submitted?.q ?? ""} where={where} />}
+          {phase.kind === "scraping" && <ScrapeProgress phase={phase} query={submitted?.q ?? ""} where={where} siteKeys={siteKeys} sites={sites} />}
 
           {phase.kind === "none" && (
             <Notice title={`No listings for “${submitted?.q}”${where} yet`}>
-              {phase.request ? `We just checked ${sitesSentence}. ` : ""}Try a different spelling, a nearby city, or
-              just the make (for example “Hyundai”).
+              {phase.request ? `We just checked ${sites}. ` : ""}Try a different spelling, a nearby city, or
+              just the make (for example “{v.exampleMake}”).
             </Notice>
           )}
 
@@ -364,7 +360,7 @@ export function SearchApp() {
               {visible.length === 0 ? (
                 <Notice title="No listings match these filters">Widen the price or year range, or turn a site back on.</Notice>
               ) : view === "cards" ? (
-                <ResultsGrid listings={visible.slice(0, shown)} cheapest={cheapest} typical={typical} onHistory={setHistory} />
+                <ResultsGrid listings={visible.slice(0, shown)} cheapest={cheapest} typical={typical} onHistory={setHistory} bike={vertical === "bikes"} />
               ) : (
                 <ResultsTable listings={visible.slice(0, shown)} cheapest={cheapest} onHistory={setHistory} />
               )}
@@ -449,17 +445,21 @@ function ScrapeProgress({
   phase,
   query,
   where,
+  siteKeys,
+  sites,
 }: {
   phase: { request: ScrapeRequest; dispatched: boolean };
   query: string;
   where: string;
+  siteKeys: string[];
+  sites: string;
 }) {
   const current = STEPS.findIndex((s) => s.key === phase.request.status);
   return (
     <div className="card p-6">
       <div className="flex flex-col items-center gap-2 text-center">
         <div className="flex items-center gap-3">
-          {SITE_KEYS.map((s, i) => (
+          {siteKeys.map((s, i) => (
             <span key={s} className="animate-pulse" style={{ animationDelay: `${i * 200}ms` }}>
               <SiteLogo source={s} size={36} showName={false} />
             </span>
@@ -469,7 +469,7 @@ function ScrapeProgress({
           Fetching fresh listings for “{query}”{where}
         </p>
         <p className="text-sm text-[var(--text-secondary)]">
-          We didn’t have this one saved, so we’re checking {sitesSentence} now. Results appear here automatically —
+          We didn’t have this one saved, so we’re checking {sites} now. Results appear here automatically —
           usually within a minute.
         </p>
       </div>
@@ -505,10 +505,10 @@ function ScrapeProgress({
   );
 }
 
-function HowItWorks() {
+function HowItWorks({ sites }: { sites: string }) {
   const steps = [
     { n: "1", title: "Search once", text: "Type a make and model, pick your city." },
-    { n: "2", title: "We compare", text: `Listings from ${sitesSentence}, side by side.` },
+    { n: "2", title: "We compare", text: `Listings from ${sites}, side by side.` },
     { n: "3", title: "Pick the best deal", text: "Cheapest highlighted, with each listing’s price history." },
   ];
   return (

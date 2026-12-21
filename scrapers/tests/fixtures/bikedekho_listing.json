@@ -1,0 +1,82 @@
+{
+ "status": true,
+ "data": {
+  "url": "/used-royal-enfield+bikes+in+delhi",
+  "count": 81,
+  "from": 20,
+  "cars": [
+   {
+    "myear": 2015,
+    "bt": "bikes",
+    "ft": "Petrol",
+    "km": "33,500",
+    "pi": "https://cdn.bikedekho.com/upload/usedbikesimages/2020/07/5f067c7fdf708.jpg",
+    "pu": "85,000",
+    "dvn": "Royal Enfield Classic 350 STD",
+    "ucid": "5f067c26c8873e547608593a",
+    "sid": "5f067c26c8873e547608593a",
+    "oem": "Royal Enfield",
+    "model": "Royal Enfield Classic 350 (2012-2021)",
+    "vid": "Royal Enfield Classic 350 STD",
+    "city": "Delhi",
+    "vlink": "/used-bike-details/used-royal-enfield-classic-350-2012-2021-royal-enfield-classic-350-bikes-delhi_5f067c26c8873e547608593a.htm",
+    "p_numeric": 85000,
+    "owner": "First"
+   },
+   {
+    "myear": 2018,
+    "bt": "bikes",
+    "ft": "Petrol",
+    "km": "5,800",
+    "pi": "https://cdn.bikedekho.com/upload/usedbikesimages/2020/07/5f017b70d227d.jpg",
+    "pu": "1,40,000",
+    "dvn": "BS6 Royal Enfield Classic 350 Dual-channel ABS",
+    "ucid": "5f017b1af4aa46339a7eafc3",
+    "sid": "5f017b1af4aa46339a7eafc3",
+    "oem": "Royal Enfield",
+    "model": "Royal Enfield Classic 350 (2012-2021)",
+    "vid": "BS6 Royal Enfield Classic 350 Dual-channel ABS",
+    "city": "Delhi",
+    "vlink": "/used-bike-details/used-royal-enfield-classic-350-2012-2021-classic-350-bs6-dual-channel-abs-bikes-delhi_5f017b1af4aa46339a7eafc3.htm",
+    "p_numeric": 140000,
+    "owner": "First"
+   },
+   {
+    "myear": 2017,
+    "bt": "bikes",
+    "ft": "Petrol",
+    "km": "21,000",
+    "pi": "https://cdn.bikedekho.com/upload/usedbikesimages/2020/07/5efed5f816a78.jpg",
+    "pu": "1,10,000",
+    "dvn": "BS6 Royal Enfield Classic 350 Black",
+    "ucid": "5efed569b9d03f44814378ac",
+    "sid": "5efed569b9d03f44814378ac",
+    "oem": "Royal Enfield",
+    "model": "Royal Enfield Classic 350 (2012-2021)",
+    "vid": "BS6 Royal Enfield Classic 350 Black",
+    "city": "Delhi",
+    "vlink": "/used-bike-details/used-royal-enfield-classic-350-2012-2021-bs6-classic-350-bikes-delhi_5efed569b9d03f44814378ac.htm",
+    "p_numeric": 110000,
+    "owner": "First"
+   },
+   {
+    "myear": 2019,
+    "bt": "bikes",
+    "ft": "Petrol",
+    "km": "3,000",
+    "pi": "https://cdn.bikedekho.com/upload/usedbikesimages/2020/08/5f480cd1373b2.jpg",
+    "pu": "1,30,000",
+    "dvn": "Royal Enfield Bullet 350 Electric Start (ES) ABS",
+    "ucid": "5f480c74f7f3806a296719f5",
+    "sid": "5f480c74f7f3806a296719f5",
+    "oem": "Royal Enfield",
+    "model": "Royal Enfield Bullet 350 (2019 - 2023 )",
+    "vid": "Royal Enfield Bullet 350 Electric Start (ES) ABS",
+    "city": "Delhi",
+    "vlink": "/used-bike-details/used-royal-enfield-2021-bullet-350-bullet-350-electra-bikes-delhi_5f480c74f7f3806a296719f5.htm",
+    "p_numeric": 130000,
+    "owner": "First"
+   }
+  ]
+ }
+}

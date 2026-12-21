@@ -232,8 +232,38 @@ def _int(value: Any) -> int | None:
     return None
 
 
+_BIKE_YEAR_TAG_RE = re.compile(r"[(\[]\s*(?:19|20)\d{2}(?:\s*-\s*(?:(?:19|20)\d{2}|present))?\s*[)\]]",
+                               re.IGNORECASE)
+
+
+def _bike_identity(listing: Listing) -> CarIdentity:
+    """Bike sites give make/model/variant/year; strip the make prefix and year tags.
+
+    'Royal Enfield Classic 350 (2012-2021)' / 'Classic 350 [2020]' -> 'Classic 350'.
+    """
+    from scrapers.motorcycle.common import parse_query  # bikes' own make table
+
+    attrs = listing.attributes
+    parsed = parse_query(str(attrs.get("make") or listing.title.split(" ", 1)[-1]))
+    make = parsed.make if parsed else (str(attrs["make"]).strip() if attrs.get("make") else None)
+    model = str(attrs.get("model") or "")
+    if make and model.lower().replace("-", " ").startswith(make.lower().replace("-", " ") + " "):
+        model = model[len(make) + 1:]
+    model = _YEAR_RANGE_RE.sub(" ", _BIKE_YEAR_TAG_RE.sub(" ", model))
+    model = " ".join(_display(w) for w in model.split()) or None
+    variant = " ".join(str(attrs.get("variant") or "").split()) or None
+    # Droom: model 'Classic', variant '350 S ABS' -> 'Classic 350', 'S ABS'.
+    if model and variant and not re.search(r"\d", model):
+        first, _, rest = variant.partition(" ")
+        if first.isdigit():
+            model, variant = f"{model} {first}", rest or None
+    return CarIdentity(make, model, variant, _int(attrs.get("year")), detect_fuel(attrs.get("fuel_type")))
+
+
 def normalize_listing(listing: Listing) -> CarIdentity | None:
-    """CarIdentity for an automobile listing, preferring scraper attributes; else None."""
+    """Make/model/variant/year for a car or bike listing, preferring scraper attributes."""
+    if listing.category == "motorcycle":
+        return _bike_identity(listing)
     if listing.category != "automobile":
         return None
     attrs = listing.attributes

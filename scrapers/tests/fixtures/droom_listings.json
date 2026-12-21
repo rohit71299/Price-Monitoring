@@ -1,0 +1,83 @@
+[
+ {
+  "listing_id": "66e2da0ad4c57211058b45ec",
+  "product_title": "Royal Enfield Classic 350 S ABS 2020",
+  "category_bucket": "bike",
+  "condition": "used",
+  "status": "active",
+  "selling_price": 179996,
+  "listing_alias": "royal-enfield-classic-350-s-abs-2020-66e2da0ad4c57211058b45ec",
+  "location": [
+   "delhi"
+  ],
+  "make": "royal enfield",
+  "model": "classic",
+  "year": 2020,
+  "trim": "350 s abs",
+  "kms_driven": 19000,
+  "fuel_type": "petrol",
+  "transmission_type": "manual",
+  "seller_type": "pro seller",
+  "number_of_owners": "first owner",
+  "photos": [
+   {
+    "large": "https://cdn1.acedms.com/photos/listing/2024-09-13/32f5f07d3a4ef532f91f9056f5b866df_large.jpg",
+    "original": "https://cdn1.acedms.com/photos/listing/2024-09-13/491bc8ceb36ca1a6ca10a34aac567128.jpg"
+   }
+  ]
+ },
+ {
+  "listing_id": "62ea6d8bbba73292788b4598",
+  "product_title": "Royal Enfield Classic 350 S ABS 2019",
+  "category_bucket": "bike",
+  "condition": "used",
+  "status": "active",
+  "selling_price": 172000,
+  "listing_alias": "royal-enfield-classic-350-s-abs-2019-62ea6d8bbba73292788b4598",
+  "location": [
+   "delhi"
+  ],
+  "make": "royal enfield",
+  "model": "classic",
+  "year": 2019,
+  "trim": "350 s abs",
+  "kms_driven": 1935,
+  "fuel_type": "petrol",
+  "transmission_type": "manual",
+  "seller_type": "pro seller",
+  "number_of_owners": "first owner",
+  "photos": [
+   {
+    "large": "https://cdn1.acedms.com/photos/listing/2022-08-03/865361f2a4d220a869d83a677f6568e4_large.jpg",
+    "original": "https://cdn1.acedms.com/photos/listing/2022-08-03/b62082c99404c1e1dc67cdcff7b0cb1b.jpg"
+   }
+  ]
+ },
+ {
+  "listing_id": "616024c146883a0a2e8b45b4",
+  "product_title": "Royal Enfield Classic 350 S ABS 2019",
+  "category_bucket": "bike",
+  "condition": "used",
+  "status": "active",
+  "selling_price": 175000,
+  "listing_alias": "royal-enfield-classic-350-s-abs-2019-616024c146883a0a2e8b45b4",
+  "location": [
+   "delhi"
+  ],
+  "make": "royal enfield",
+  "model": "classic",
+  "year": 2019,
+  "trim": "350 s abs",
+  "kms_driven": 14300,
+  "fuel_type": "petrol",
+  "transmission_type": "manual",
+  "seller_type": "pro seller",
+  "number_of_owners": "first owner",
+  "photos": [
+   {
+    "large": "https://cdn1.acedms.com/photos/listing/2021-10-08/776d28cf12f739c5f28b0b049d906074_large.jpg",
+    "original": "https://cdn1.acedms.com/photos/listing/2021-10-08/fbbc8e3931d087f9b5b0751b714008c4.jpg"
+   }
+  ]
+ }
+]

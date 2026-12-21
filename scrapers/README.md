@@ -5,7 +5,7 @@ Python 3.11. This directory is the `scrapers` package: run modules and tests fro
 
 ```
 core/models.py        Listing dataclass (price = whole INR)
-core/db.py            connect() + upsert_listing(): match by URL, log price changes
+core/db.py            connect() + upsert_listings(): match by URL, log price changes
 core/http.py          HttpClient: curl_cffi, random browser profile, timeouts, retries
 core/base.py          BaseScraper: subclass per site, set `source`, implement search()
 core/cli.py           shared CLI: query, city, --limit, --json
@@ -17,6 +17,10 @@ run_request.py        process one scrape_requests row: pending -> running -> don
 automobile/cars24.py    Cars24 used cars (API: car-catalog-gateway-in.c24.tech)
 automobile/cardekho.py  CarDekho used cars (API: listing.cardekho.com)
 automobile/spinny.py    Spinny used cars (API: api.spinny.com)
+motorcycle/common.py    bike makes, query parsing ("RE Classic 350"), city names
+motorcycle/bikewale.py  BikeWale used bikes (API: www.bikewale.com/api/stocks)
+motorcycle/bikedekho.py BikeDekho used bikes (API: api.bikedekho.com)
+motorcycle/droom.py     Droom used bikes (search page's embedded data)
 tests/                pytest; tests/fixtures holds saved API responses
 ```
 
@@ -71,6 +75,24 @@ python -m scrapers.automobile.spinny "Hyundai Grand i10 Nios" Bengaluru --json
 - `price` is the car price **before** the 1% TCS Spinny adds above ₹10 lakh, so it is
   comparable with the other sites. The taxed total is in `attributes["price_with_tax"]`.
 - No pincode in the API, so `pincode` is always None.
+
+## Used bikes (category `motorcycle`)
+
+```bash
+python -m scrapers.motorcycle.bikewale "Royal Enfield Classic 350" Delhi
+python -m scrapers.motorcycle.bikedekho "Honda Activa" Mumbai --json
+python -m scrapers.motorcycle.droom "Bajaj Pulsar"                # all India
+```
+
+- Query = make + optional model; the make list and aliases ("RE", "Harley Davidson") are
+  in `motorcycle/common.py`. An unknown make raises an error. Models are matched on the
+  listing's model/variant text, so "Bajaj Pulsar" covers every Pulsar.
+- **BikeWale**: the search page gives the make/model/city ids, then the stocks API is paged
+  by following its `nextPageUrl` (24 per page). An unknown city raises an error.
+- **BikeDekho**: filters by make and city only (model filtering is done here), 20 per page.
+  All-India results say "India" as the city, so the city is read from the listing link.
+- **Droom**: one search page, at most 24 listings; city names are Droom's (`bengaluru`).
+- None of the three gives a pincode. Seller names and phone numbers are not stored.
 
 ## Scheduled and on-demand runs
 

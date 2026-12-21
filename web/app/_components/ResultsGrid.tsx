@@ -4,13 +4,16 @@ import { useState } from "react";
 
 import type { Listing } from "@/lib/types";
 
+import { BikePlaceholder } from "./BikeArt";
 import { CarPlaceholder } from "./CarArt";
 import { formatINR, keyAttributes, sourceLabel, versusTypical } from "./format";
 import { SiteLogo } from "./SiteLogo";
 
-function Photo({ listing }: { listing: Listing }) {
+function Photo({ listing, bike }: { listing: Listing; bike: boolean }) {
   const [failed, setFailed] = useState(false);
-  if (!listing.image_url || failed) return <CarPlaceholder className="h-full w-full" />;
+  if (!listing.image_url || failed) {
+    return bike ? <BikePlaceholder className="h-full w-full" /> : <CarPlaceholder className="h-full w-full" />;
+  }
   return (
     // Photos come from each site's own CDN; next/image would need every host allow-listed.
     // eslint-disable-next-line @next/next/no-img-element
@@ -48,11 +51,14 @@ export function ResultsGrid({
   cheapest,
   typical,
   onHistory,
+  bike = false,
 }: {
   listings: Listing[];
   cheapest: number | null;
   typical: number | null;
   onHistory: (listing: Listing) => void;
+  /** Use the bike illustration for listings without a photo. */
+  bike?: boolean;
 }) {
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,7 +74,7 @@ export function ResultsGrid({
             style={{ animationDelay: `${Math.min(i, 8) * 30}ms` }}
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-[var(--surface-2)]">
-              <Photo listing={l} />
+              <Photo listing={l} bike={bike} />
               <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs text-slate-900 shadow-sm">
                 <SiteLogo source={l.source} size={16} />
               </span>
