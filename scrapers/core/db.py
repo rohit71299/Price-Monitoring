@@ -59,62 +59,104 @@ def _row_values(listing: Listing) -> dict[str, Any]:
     }
 
 
+# Column types for reading a batch of rows out of one jsonb parameter.
+_COLUMN_TYPES = {
+    "category": "text", "source": "text", "title": "text", "price": "bigint", "url": "text",
+    "image_url": "text", "city": "text", "pincode": "text", "attributes": "jsonb",
+    "make": "text", "model": "text", "variant": "text", "variant_key": "text",
+    "fuel_type": "text", "year": "smallint", "group_key": "text", "scraped_at": "timestamptz",
+}
+_COLUMNS = ", ".join(_COLUMN_TYPES)
+_BATCH_ROWS = (
+    "jsonb_to_recordset(%(rows)s) AS t("
+    + ", ".join(f"{c} {t}" for c, t in _COLUMN_TYPES.items())
+    + ")"
+)
+_LOCK_BY_URL = "SELECT url, id, price FROM listings WHERE url = ANY(%s) ORDER BY id FOR UPDATE"
+
+
+def _json_row(listing: Listing) -> dict[str, Any]:
+    row = _row_values(listing)
+    row["attributes"] = listing.attributes
+    row["scraped_at"] = listing.scraped_at.isoformat()
+    return row
+
+
 def upsert_listing(conn: psycopg.Connection, listing: Listing) -> UpsertResult:
-    """Insert or update a listing matched by URL, recording price changes.
+    """Save one listing; see upsert_listings."""
+    return upsert_listings(conn, [listing])[0]
+
+
+def upsert_listings(conn: psycopg.Connection, listings: list[Listing]) -> list[UpsertResult]:
+    """Insert or update listings matched by URL, recording price changes.
 
     - New URL: insert the listing plus its first price_history row.
     - Known URL: update its fields; add a price_history row only if the
       price differs from the stored one.
 
-    Runs in its own transaction. The existing row is locked (FOR UPDATE), so
-    concurrent scrapers can't both see the old price and write duplicate
-    history rows.
+    The whole batch is one transaction of a few statements, however many
+    listings it has, so a far-away database costs a handful of round trips
+    rather than several per listing. Existing rows are locked (FOR UPDATE,
+    in id order) before they're compared, so concurrent scrapers can't both
+    see the old price and write duplicate history rows.
+
+    A URL repeated in the batch is saved once, from its last occurrence.
+    Returns one result per distinct URL, in first-seen order.
     """
-    values = _row_values(listing)
-    columns = list(values)
+    by_url: dict[str, Listing] = {}
+    for listing in listings:
+        by_url.pop(listing.url, None)  # keep first-seen position, last values
+        by_url[listing.url] = listing
+    if not by_url:
+        return []
+    # Sorted so two batches insert shared new URLs in the same order (no deadlock).
+    urls = sorted(by_url)
+    order = list(dict.fromkeys(listing.url for listing in listings))
+
     with conn.transaction(), conn.cursor() as cur:
-        cur.execute("SELECT id, price FROM listings WHERE url = %s FOR UPDATE", (listing.url,))
-        row = cur.fetchone()
+        cur.execute(_LOCK_BY_URL, (urls,))
+        existing = {url: (lid, price) for url, lid, price in cur.fetchall()}
 
-        if row is None:
+        created: dict[str, int] = {}
+        new_urls = [u for u in urls if u not in existing]
+        if new_urls:
             cur.execute(
-                f"""
-                INSERT INTO listings ({", ".join(columns)})
-                VALUES ({", ".join(f"%({c})s" for c in columns)})
-                ON CONFLICT (url) DO NOTHING
-                RETURNING id
-                """,
-                values,
+                f"INSERT INTO listings ({_COLUMNS}) SELECT {_COLUMNS} FROM {_BATCH_ROWS}"
+                " ON CONFLICT (url) DO NOTHING RETURNING url, id",
+                {"rows": Jsonb([_json_row(by_url[u]) for u in new_urls])},
             )
-            inserted = cur.fetchone()
-            if inserted is not None:
-                cur.execute(
-                    "INSERT INTO price_history (listing_id, price, recorded_at)"
-                    " VALUES (%s, %s, %s)",
-                    (inserted[0], listing.price, listing.scraped_at),
-                )
-                return UpsertResult(inserted[0], created=True, price_changed=False, old_price=None)
+            created = dict(cur.fetchall())
+            raced = [u for u in new_urls if u not in created]
+            if raced:  # another writer inserted these after our SELECT
+                cur.execute(_LOCK_BY_URL, (raced,))
+                existing.update({url: (lid, price) for url, lid, price in cur.fetchall()})
 
-            # Another writer inserted this URL after our SELECT; lock it and update.
-            cur.execute("SELECT id, price FROM listings WHERE url = %s FOR UPDATE", (listing.url,))
-            row = cur.fetchone()
-            assert row is not None
+        if existing:
+            updates = ", ".join(f"{c} = t.{c}" for c in _COLUMN_TYPES if c != "url")
+            cur.execute(
+                f"UPDATE listings AS l SET {updates}, updated_at = now()"
+                f" FROM {_BATCH_ROWS} WHERE l.url = t.url",
+                {"rows": Jsonb([_json_row(by_url[u]) for u in existing])},
+            )
 
-        listing_id, old_price = row
-        updates = ", ".join(f"{c} = %({c})s" for c in columns if c != "url")
-        cur.execute(
-            f"UPDATE listings SET {updates}, updated_at = now() WHERE id = %(id)s",
-            {**values, "id": listing_id},
-        )
+        results: dict[str, UpsertResult] = {}
+        for url, lid in created.items():
+            results[url] = UpsertResult(lid, created=True, price_changed=False, old_price=None)
+        for url, (lid, old_price) in existing.items():
+            changed = old_price != by_url[url].price
+            results[url] = UpsertResult(lid, created=False, price_changed=changed,
+                                        old_price=old_price)
 
-        changed = old_price != listing.price
-        if changed:
+        history = [(r.listing_id, by_url[url].price, by_url[url].scraped_at)
+                   for url, r in results.items() if r.created or r.price_changed]
+        if history:
+            ids, prices, times = map(list, zip(*history, strict=True))
             cur.execute(
                 "INSERT INTO price_history (listing_id, price, recorded_at)"
-                " VALUES (%s, %s, %s)",
-                (listing_id, listing.price, listing.scraped_at),
+                " SELECT * FROM unnest(%s::bigint[], %s::bigint[], %s::timestamptz[])",
+                (ids, prices, times),
             )
-        return UpsertResult(listing_id, created=False, price_changed=changed, old_price=old_price)
+    return [results[url] for url in order]
 
 
 # --- scrape_requests ------------------------------------------------------------

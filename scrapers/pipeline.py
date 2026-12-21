@@ -87,8 +87,7 @@ def _run_one(scraper: BaseScraper, job: Job, conn: psycopg.Connection | None) ->
         listings = scraper.search(job.query, job.city, job.pincode, limit=job.limit)
         result.found = len(listings)
         if conn is not None:
-            for listing in listings:
-                saved = db.upsert_listing(conn, listing)
+            for saved in db.upsert_listings(conn, listings):
                 result.new += saved.created
                 result.price_changes += saved.price_changed
     except Exception as exc:  # noqa: BLE001 - one failed search must not stop the others
